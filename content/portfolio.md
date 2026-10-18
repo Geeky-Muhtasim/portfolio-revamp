@@ -14,7 +14,7 @@ socials:
   twitter: ""
 stats:
   publications: 5
-  citations: 32          # Google Scholar
+  citations: 34          # Google Scholar
   hIndex: 2
   officialProjects: 13
   personalProjects: 4
@@ -159,7 +159,7 @@ I am passionate about making Large Language Models safer, more interpretable, an
 
 ## Publications
 
-Google Scholar: 32 citations, h-index 2, i10-index 2
+Google Scholar: 34 citations, h-index 2, i10-index 2
 
 ### SOMAJGYAAN: A Dataset for Evaluating LLMs on Bangla Culture, Social Knowledge, and Low-Resource Language Adaptation
 - id: pub-1
