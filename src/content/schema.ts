@@ -45,6 +45,14 @@ export const profileSchema = z.strictObject({
     yearsIndustry: z.number().nonnegative(),
     yearsResearch: z.number().nonnegative(),
   }),
+  /**
+   * When the content was last revised. YAML reads `2026-11-17` as a date;
+   * it is kept as "YYYY-MM-DD". Feeds the sitemap's lastmod.
+   */
+  lastUpdated: z
+    .union([z.date(), z.iso.date()])
+    .transform((d) => (d instanceof Date ? d.toISOString().slice(0, 10) : d))
+    .optional(),
 });
 
 export const researchInterestSchema = z.strictObject({
@@ -101,7 +109,7 @@ export const scholarSchema = z.strictObject({
   i10Index: z.int().nonnegative(),
 });
 
-export const OFFICIAL_STATUSES = ["Live", "Pilot", "Built, awaiting launch", "In development"] as const;
+export const OFFICIAL_STATUSES = ["Live", "In development"] as const;
 
 const moduleSchema = z.strictObject({ name: text, description: text });
 

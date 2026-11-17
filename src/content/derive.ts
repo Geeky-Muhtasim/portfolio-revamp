@@ -137,10 +137,15 @@ export function shortTitle(pub: Publication): string {
   return head.length >= 3 ? head : pub.title;
 }
 
-/* ---------- Security: AEGIS ---------- */
+/* ---------- Security: the SIEM and SOC platform ---------- */
 
-export function aegis(p: Portfolio): OfficialProject | undefined {
-  return p.officialProjects.find((x) => /^AEGIS\b/.test(x.title));
+/**
+ * The security platform the Security scene is built on (BFL Prohori, formerly
+ * AEGIS). Found by what the scene reads, its telemetry-sources highlight, not
+ * by its name, so a rename in portfolio.md cannot silently empty the scene.
+ */
+export function securityPlatform(p: Portfolio): OfficialProject | undefined {
+  return p.officialProjects.find((x) => x.highlights.some((h) => /telemetry sources:/i.test(h)));
 }
 
 /** The telemetry sources, read from the "Ingests ... sources: a, b, c, and d" highlight. */

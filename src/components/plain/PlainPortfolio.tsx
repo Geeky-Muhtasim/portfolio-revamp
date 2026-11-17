@@ -170,6 +170,14 @@ export function PlainPortfolio({ portfolio }: { portfolio: Portfolio }) {
         <p>
           <Link href="/">Back to the full site</Link>
         </p>
+        {profile.lastUpdated && (
+          <p className="plain-updated">
+            Last updated{" "}
+            <time dateTime={profile.lastUpdated}>
+              {new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(profile.lastUpdated))}
+            </time>
+          </p>
+        )}
       </header>
 
       <section aria-labelledby="vow">

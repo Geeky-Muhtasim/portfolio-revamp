@@ -26,6 +26,33 @@ interface Node {
 
 const CX = 500;
 const CY = 280;
+/** Where project nodes may sit, in board units (the board is 1000 x 560). */
+const BOARD_TOP = 24;
+const BOARD_BOTTOM = 536;
+
+/** The name before any subtitle: "eKYC Platform & Shared eKYC Hub" -> "eKYC Platform". */
+function projectLabel(p: OfficialProject) {
+  return p.title.split(/:| & | \(/)[0]!.trim();
+}
+
+/**
+ * A project node's height in board units, from how its label wraps. Mirrors the CSS:
+ * labels are 16ch wide, which holds 14 uppercase characters once letter-spacing is
+ * added; text is 1.35% of the board width (13.5 units) at line-height 1.2; the status
+ * line is 0.85em; 0.5em padding top and bottom plus the border.
+ */
+function nodeHeight(label: string) {
+  let lines = 1;
+  let width = 0;
+  for (const word of label.split(" ")) {
+    if (width && width + 1 + word.length > 14) {
+      lines += 1;
+      width = word.length;
+    } else width += (width ? 1 : 0) + word.length;
+  }
+  const em = 13.5;
+  return (lines * 1.2 + 0.85 * 1.2 + 0.15) * em + em + 4;
+}
 
 function layout(finx: OfficialProject, others: OfficialProject[], lms: OfficialProject | undefined): Node[] {
   const modulePos = [
@@ -39,17 +66,31 @@ function layout(finx: OfficialProject, others: OfficialProject[], lms: OfficialP
     const isLms = lms && m.name === "LMS";
     return { id: isLms ? lms.id : `module-${m.name}`, label: m.name, x, y, kind: "module", status: isLms ? lms.status : undefined, tx: CX, ty: CY };
   });
-  // Remaining projects alternate down the left and right edges, each wired to the nearest module.
-  const left = others.filter((_, i) => i % 2 === 0);
-  const right = others.filter((_, i) => i % 2 === 1);
-  const column = (list: OfficialProject[], x: number) =>
-    list.map((p, i) => {
-      const y = 50 + (i * 460) / Math.max(1, list.length - 1);
+  // Remaining projects run down the left and right edges, each wired to the nearest module.
+  // Each goes to whichever column is shorter so far (in portfolio order), and each column is
+  // stacked by the nodes' real heights, so long labels never collide however many projects there are.
+  const columns: Array<{ items: Array<{ p: OfficialProject; label: string; h: number }>; h: number }> = [
+    { items: [], h: 0 },
+    { items: [], h: 0 },
+  ];
+  for (const p of others) {
+    const label = projectLabel(p);
+    const h = nodeHeight(label);
+    const col = columns[0]!.h <= columns[1]!.h ? columns[0]! : columns[1]!;
+    col.items.push({ p, label, h });
+    col.h += h;
+  }
+  const column = ({ items, h }: (typeof columns)[number], x: number) => {
+    const gap = Math.max(4, (BOARD_BOTTOM - BOARD_TOP - h) / Math.max(1, items.length - 1));
+    let top = items.length === 1 ? CY - items[0]!.h / 2 : BOARD_TOP;
+    return items.map(({ p, label, h: nh }) => {
+      const y = top + nh / 2;
+      top += nh + gap;
       const near = modules.reduce((best, m) => (Math.abs(m.x - x) + Math.abs(m.y - y) < Math.abs(best.x - x) + Math.abs(best.y - y) ? m : best), modules[0]!);
-      // The name before any subtitle: "eKYC Platform & Shared eKYC Hub" -> "eKYC Platform".
-      const label = p.title.split(/:| & | \(/)[0]!.trim();
       return { id: p.id, label, x, y, kind: "project" as const, status: p.status, tx: near.x, ty: near.y };
     });
+  };
+  const [left, right] = columns as [(typeof columns)[number], (typeof columns)[number]];
   return [
     { id: finx.id, label: finx.title.replace(/ Digital Ecosystem$/, ""), x: CX, y: CY, kind: "hub", status: finx.status, tx: CX, ty: CY },
     ...modules,

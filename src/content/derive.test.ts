@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { crew } from "@/config/site";
-import { aegis, crewCredits, roadStations, scoringModel, shortOrg, skillAliases, telemetrySources, trainingLog, venueShort } from "./derive";
+import { crewCredits, roadStations, scoringModel, securityPlatform, shortOrg, skillAliases, telemetrySources, trainingLog, venueShort } from "./derive";
 import { parsePortfolio } from "./parse";
 
 const p = parsePortfolio(readFileSync("content/portfolio.md", "utf8"));
@@ -18,8 +18,9 @@ describe("derived views of portfolio.md", () => {
     ]);
   });
 
-  it("reads AEGIS's four telemetry sources and its scoring model from the highlights", () => {
-    const a = aegis(p)!;
+  it("finds the security platform by its telemetry, and reads its four sources and scoring model", () => {
+    const a = securityPlatform(p)!;
+    expect(a.title).toMatch(/^BFL Prohori\b/);
     expect(telemetrySources(a)).toHaveLength(4);
     const model = scoringModel(a)!;
     expect(model.factors).toEqual(["activity diversity", "source diversity", "severity", "burst compression"]);
@@ -54,8 +55,8 @@ describe("derived views of portfolio.md", () => {
     expect(find("Wazuh").blade).toBe("security");
     expect(find("PyTorch").blade).toBe("research");
     expect(find("FastAPI").blade).toBe("engineering");
-    expect(find("Wazuh").usedIn).toContain("AEGIS");
-    expect(find("firewall log analysis (FortiGate, Palo Alto)").usedIn).toContain("AEGIS");
+    expect(find("Wazuh").usedIn).toContain("BFL Prohori");
+    expect(find("firewall log analysis (FortiGate, Palo Alto)").usedIn).toContain("BFL Prohori");
     // "Git" must not match "GitHub", nor "Go" match "Google".
     expect(find("Git").usedIn).toEqual([]);
   });

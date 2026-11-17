@@ -1,5 +1,5 @@
 import { blades, episodes, labels } from "@/config/site";
-import { aegis, scoringModel, telemetrySources } from "@/content/derive";
+import { scoringModel, securityPlatform, telemetrySources } from "@/content/derive";
 import type { Portfolio } from "@/content/schema";
 import { BackToBlades } from "../BackToBlades";
 import { SceneHeader } from "../SceneHeader";
@@ -9,7 +9,7 @@ import { SceneHeader } from "../SceneHeader";
  * slash cuts through them and leaves one incident glowing crimson inside a
  * target reticle. Hover or focus it to see how incidents are scored.
  *
- * The rain is texture, not data: each line names one of AEGIS's telemetry
+ * The rain is texture, not data: each line names one of the platform's telemetry
  * sources and a stage of its pipeline, both read from portfolio.md. No
  * addresses, hosts, accounts or findings, real or made up.
  */
@@ -29,7 +29,7 @@ function sourceTag(source: string) {
 
 export function SecurityScene({ portfolio }: { portfolio: Portfolio }) {
   const blade = blades.find((b) => b.id === "security")!;
-  const project = aegis(portfolio);
+  const project = securityPlatform(portfolio);
   const sources = project ? telemetrySources(project).map(sourceTag) : [];
   const model = project ? scoringModel(project) : null;
   const columns = 8;

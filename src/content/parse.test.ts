@@ -89,9 +89,9 @@ describe("real portfolio.md", () => {
   it("reads nested lists and module maps", () => {
     const finx = byTitle(portfolio.officialProjects, "FinX360 Digital Ecosystem");
     expect(finx.modules.map((m) => m.name)).toEqual(["DigiTion", "DGdocX", "PMS", "LMS"]);
-    const aegis = byTitle(portfolio.officialProjects, "AEGIS: Security Operations Platform");
-    expect(aegis.highlights).toHaveLength(6);
-    expect(aegis.featured).toBe(true);
+    const prohori = byTitle(portfolio.officialProjects, "BFL Prohori: SIEM & SOC Platform");
+    expect(prohori.highlights).toHaveLength(6);
+    expect(prohori.featured).toBe(true);
     expect(byTitle(portfolio.officialProjects, "GRC Platform").featured).toBe(false);
   });
 
@@ -116,8 +116,8 @@ describe("real portfolio.md", () => {
     expect(esports.roles).toEqual(["Visual Executive"]);
     expect(esports.period?.raw).toBe("2022 – 2023");
     const teaching = byTitle(portfolio.leadership, "Teaching & Mentoring");
-    expect(teaching.items).toHaveLength(2);
-    expect(teaching.items[0]).toMatch(/^Volunteer course support:/);
+    expect(teaching.items).toHaveLength(3);
+    expect(teaching.items[0]).toMatch(/^Invited to train EBL Bank IT staff/);
   });
 
   it("contains no em dashes", () => {
@@ -138,7 +138,7 @@ describe("parser guards", () => {
   });
 
   it("fails on an invalid official status", () => {
-    const bad = source.replace("- status: Pilot", "- status: Almost done");
+    const bad = source.replace("- status: In development", "- status: Almost done");
     expect(() => parsePortfolio(bad)).toThrow(ContentError);
   });
 

@@ -14,12 +14,13 @@ socials:
   twitter: ""
 stats:
   publications: 5
-  citations: 34          # Google Scholar
+  citations: 35          # Google Scholar
   hIndex: 2
-  officialProjects: 13
-  personalProjects: 4
-  yearsIndustry: 1.5     # Apr 2025 to present
-  yearsResearch: 3       # Sep 2023 to present
+  officialProjects: 15
+  personalProjects: 7
+  yearsIndustry: 1.5     # Apr 2025 to present (1.6 as of Nov 2026)
+  yearsResearch: 3       # Sep 2023 to present (3.2 as of Nov 2026)
+lastUpdated: 2026-11-17
 ---
 
 # Muhtasim Ibteda Shochcho
@@ -36,27 +37,27 @@ I am passionate about making Large Language Models safer, more interpretable, an
 
 ### Natural Language Processing
 - icon: brain
-- description: Building robust NLP systems for educational and multilingual applications, with a focus on low-resource languages like Bangla.
+- description: Building robust NLP systems for educational and multilingual settings, with a focus on low-resource languages like Bangla: cultural reasoning, code generation from Bangla instructions, and robustness to adversarial prompts.
 
 ### Language Modeling
 - icon: network
-- description: Understanding and improving large language model architectures, from attention math to training dynamics.
+- description: Understanding and improving large language models, from attention math and training dynamics to layer importance, pruning, and efficient deployment.
 
 ### Mechanistic Interpretability
 - icon: eye
-- description: Uncovering how neural networks represent and process information.
+- description: Uncovering how neural networks represent and process information, and using that understanding to judge which layers and weights matter and how models can be edited safely.
 
 ### AI in Education
 - icon: graduation-cap
-- description: LLM-powered tutoring, pedagogical feedback, and measuring real learning gains.
+- description: LLM-powered tutoring, detecting pedagogical mistakes in AI tutor feedback, and measuring real learning gains.
 
 ### AI in Cybersecurity
 - icon: shield
-- description: Applying AI/ML and small language models to threat detection, intrusion detection, and security analysis.
+- description: Applying AI/ML and small language models to threat detection, alert correlation, and explainable risk scoring, and securing and governing AI systems themselves.
 
 ### Human-Computer Interaction
 - icon: users
-- description: Designing and evaluating how people learn and work with AI systems through user studies.
+- description: Designing and evaluating how people learn, work, and play with AI systems through user studies.
 
 ---
 
@@ -81,18 +82,21 @@ I am passionate about making Large Language Models safer, more interpretable, an
 - type: Full-time
 - description: Designing and building the in-house systems behind Bangladesh Finance PLC's paperless, green, and cyber-secured digital transformation, from customer onboarding and document workflows to security operations.
 - responsibilities:
-  - Architected and built AEGIS, an open-source security operations platform on Wazuh that unifies endpoint, firewall, and Microsoft 365 telemetry with explainable incident correlation and risk scoring
+  - Architected and built BFL Prohori (formerly AEGIS), a self-hosted SIEM and SOC platform on Wazuh that unifies endpoint, firewall, and Microsoft 365 telemetry with explainable incident correlation and risk scoring
   - Contributed to FinX360, the company's digital ecosystem fronting 20 applications, including DigiTion, DGdocX, PMS, and the Lead Management System
   - Built the eKYC platform (FastAPI, AES-256-GCM encryption, JWT/RBAC, Election Commission NID API, OCR, maker-checker workflow) and designed a shared eKYC hub for three group entities with BFIU compliance in mind
   - Built the Smart Audit Management System, GRC, DGServices centralized authentication, and IT asset management
+  - Solo-built PMS V2 (ASP.NET Core 8, SQL Server), replacing an Excel-based appraisal process for 205 users
+  - Solo-built the Cyber Security Awareness Quiz Portal, completed by all employees and reused every October
   - Leading backend development for FINIX (Admin and Customer Portals), a Phishing Automation System for the October Cyber Security Awareness program, and a Meeting Minutes Generator
+  - Produced deepfake awareness content for Cyber Security Awareness Month 2026 and drafted an AI Governance and Threat Modelling Framework
   - Taking on Oracle DBA ownership of the Core Banking System (CBS)
   - Produced technical documentation and architecture diagrams for the audit committee
-- techStack: FastAPI, Python, Go, PostgreSQL, Oracle, Flutter, React, Next.js, Wazuh, YARA, Celery, RabbitMQ, LangChain, Groq, RAG Pipelines, JWT Auth
+- techStack: FastAPI, Python, Go, C#, ASP.NET Core, Node.js, PostgreSQL, Oracle, SQL Server, Flutter, React, Next.js, Wazuh, YARA, Celery, RabbitMQ, LangChain, Groq, RAG Pipelines, JWT Auth, IIS
 - achievements:
   - Enabled 60% faster audit cycles through rule-based audit automation
   - Delivered a production-ready ICT risk inspection tool used across branches
-  - Took AEGIS from a single practice VM to a live office pilot ingesting four telemetry sources
+  - Took BFL Prohori from a single practice VM to a live platform used by IT staff, replacing manual log review
 
 ### Software Engineer (Intern)
 - organization: Bangladesh Finance PLC
@@ -159,7 +163,7 @@ I am passionate about making Large Language Models safer, more interpretable, an
 
 ## Publications
 
-Google Scholar: 34 citations, h-index 2, i10-index 2
+Google Scholar: 35 citations, h-index 2, i10-index 2
 
 ### SOMAJGYAAN: A Dataset for Evaluating LLMs on Bangla Culture, Social Knowledge, and Low-Resource Language Adaptation
 - id: pub-1
@@ -234,17 +238,17 @@ Google Scholar: 34 citations, h-index 2, i10-index 2
 
 ## Official Projects (Bangladesh Finance PLC)
 
-> Status values: `Live`, `Pilot`, `Built, awaiting launch`, `In development`. Internal systems have no public code.
+> Status values: `Live`, `In development`. Internal systems have no public code.
 
-### AEGIS: Security Operations Platform
+### BFL Prohori: SIEM & SOC Platform
 - id: off-1
 - featured: true
 - category: Cybersecurity
 - role: Architect & Lead Developer
 - period: July 2026 – Present
-- status: Pilot
-- description: An open-source security operations platform built on Wazuh for Bangladesh Finance PLC. AEGIS brings endpoint telemetry, YARA malware scanning, two perimeter firewalls, and Microsoft 365 audit logs into one pipeline, then turns raw alerts into scored, explainable incidents an analyst can act on.
-- techStack: Wazuh, YARA, Python, PostgreSQL, FortiGate syslog, Palo Alto PAN-OS, Microsoft 365 Management API, systemd, Linux
+- status: Live
+- description: A self-hosted SIEM and SOC platform built on Wazuh for Bangladesh Finance PLC, which began as the AEGIS pilot. Prohori brings endpoint telemetry, YARA malware scanning, two perimeter firewalls, and Microsoft 365 audit logs into one pipeline, then turns raw alerts into scored, explainable incidents an analyst can act on.
+- techStack: Wazuh, OpenSearch, Grafana, YARA, Python, PostgreSQL, FortiGate syslog, Palo Alto PAN-OS, Microsoft 365 Management API, systemd, Linux
 - highlights:
   - Ingests four live telemetry sources: Wazuh/Windows endpoint events, YARA file scans, FortiGate and Palo Alto firewall logs, and Microsoft 365 sign-in audit events
   - Built the Fusion Triage Engine, which normalizes every source into a unified security record, persists it to an append-only PostgreSQL ledger, and runs every five minutes
@@ -252,7 +256,7 @@ Google Scholar: 34 citations, h-index 2, i10-index 2
   - Versioned, replayable risk scoring (0-100) weighs activity diversity, source diversity, severity, and burst compression, with damping for high-volume noise; high-risk incidents are written back to the Wazuh dashboard
   - Explainable by construction, with no LLM or GPU dependency
   - High-level design mapped to the Bangladesh Bank ICT Security Guideline v4.0
-- impact: Processed hundreds of thousands of events in the office pilot and surfaced real, previously unseen security findings for the network team.
+- impact: Live and used by IT staff in place of manual log review. Processed hundreds of thousands of events during the pilot and surfaced real, previously unseen security findings for the network team. Domain controller integration is planned next.
 - links: github: "" # Private
 
 ### FinX360 Digital Ecosystem
@@ -317,9 +321,9 @@ Google Scholar: 34 citations, h-index 2, i10-index 2
 - category: Cybersecurity & Compliance
 - role: Developer
 - period: September 2025 – present
-- status: Built, awaiting launch
-- description: Governance, risk, and compliance system supporting the company's regulatory and internal control processes.
-- techStack: FastAPI, PostgreSQL, React
+- status: Live
+- description: Governance, risk, and compliance system covering ICT, Core Banking System, and ISO 27001 controls, supporting the company's regulatory and internal control processes. Solo-built.
+- techStack: FastAPI, PostgreSQL, React, TypeScript, IIS
 
 ### DGServices: Centralized Authentication
 - id: off-7
@@ -379,9 +383,9 @@ Google Scholar: 34 citations, h-index 2, i10-index 2
 - role: Backend Developer
 - period: May 2025 - 2026
 - status: Live
-- description: IT asset tracking with risk and criticality scoring and lifecycle management, plus a Fixed Asset Management Module.
+- description: IT asset tracking with vendor, SLA, and AMC management, risk and criticality scoring, and lifecycle management, plus a Fixed Asset Management Module. Solo-built and deployed on-premise.
 - techStack: FastAPI, PostgreSQL, React, TypeScript
-- impact: 200+ assets tracked across departments.
+- impact: 200+ assets tracked across departments; used by IT staff and the auditor.
 
 ### XBroker: AI-Powered Broker Portfolio Analyzer
 - id: off-13
@@ -395,6 +399,26 @@ Google Scholar: 34 citations, h-index 2, i10-index 2
   - PDF parsing pipeline for unstructured broker documents
   - RAG-based portfolio summarization into structured JSON profiles
 - impact: 500+ broker portfolios processed; manual profile work reduced by 80%.
+
+### PMS V2: Performance Management System
+- id: off-14
+- category: Enterprise Systems
+- role: Solo Developer
+- period: 2025 – 2026
+- status: Live
+- description: Enterprise performance management system covering the KPI/KRA and appraisal lifecycle, replacing a manual Excel-based appraisal process.
+- techStack: C#, ASP.NET Core 8, SQL Server
+- impact: Live for 205 users.
+
+### Cyber Security Awareness Quiz Portal
+- id: off-15
+- category: Cybersecurity
+- role: Solo Developer
+- period: October 2026
+- status: Live
+- description: Company-wide quiz portal for the annual October Cyber Security Awareness program.
+- techStack: Node.js, Express, PostgreSQL, IIS
+- impact: Completed by all employees; reused every October.
 
 ---
 
@@ -439,8 +463,40 @@ Google Scholar: 34 citations, h-index 2, i10-index 2
 - description: "Wireshark, but animated." A Matrix-style visualizer that renders IP-to-IP traffic on a LAN in real time, driven by firewall logs instead of packet capture.
 - techStack: Go, React, Tailwind CSS, Canvas, PostgreSQL
 - highlights:
-  - Builds on the normalized security records produced by AEGIS
+  - Builds on the normalized security records produced by BFL Prohori
   - Strict performance budgets and a six-phase build plan
+
+### DSE Explainable Signal Indicator
+- id: per-5
+- category: Quant Finance & Explainable ML
+- role: Designer & Developer
+- period: November 2026 – Present
+- status: In development
+- description: A dynamic, explainable buy/sell indicator for Dhaka Stock Exchange stocks, built on end-of-day market data, with a web app and a small backend for live scoring.
+- techStack: Python, Vercel
+- highlights:
+  - Every signal comes with the reasons behind it
+  - English and Bangla language switch
+- links: github: https://github.com/Geeky-Muhtasim/dse-indicator-mvp
+
+### Foundry: Universal UI Framework
+- id: per-6
+- category: Design Systems
+- role: Designer & Developer
+- period: 2026 – Present
+- status: In development
+- description: A reusable, non-generic UI framework for all of his management software: a shared core plus swappable themes (Finance, Campus, Night shift), covering admin web apps, components, marketing pages, and mobile. English by default, with Bangla as an opt-in.
+- highlights:
+  - Finance theme inspired by Bangladeshi banknote and cheque-stock security print, in green and indigo inks
+
+### Chess Bot (Human-AI Interaction Study)
+- id: per-7
+- category: Reinforcement Learning & HAI
+- role: Researcher & Developer
+- period: 2026 – Present
+- status: In development
+- description: A self-improving chess bot targeting roughly 1800 to 2000 Elo, evaluated against chess.com computer bots and tested with human players for a Human-AI Interaction study.
+- techStack: Python, PyTorch
 
 ### Malaria Risk Prediction (Omdena)
 - id: per-4
@@ -456,22 +512,22 @@ Google Scholar: 34 citations, h-index 2, i10-index 2
 ## Skills
 
 ### Programming Languages
-Python, Go, JavaScript/TypeScript, SQL, PL/SQL, C++
+Python, Go, JavaScript/TypeScript, C#, SQL, PL/SQL, C++
 
 ### AI & Machine Learning
 PyTorch, Hugging Face, LangChain, LlamaIndex, RAG, Scikit-learn, XGBoost, Pandas, NumPy, Ollama, OpenAI API, Groq, ML Kit, EasyOCR
 
 ### Backend & Web
-FastAPI, NestJS, Node.js, Express, React, Next.js, Tailwind CSS, Flutter (BLoC)
+FastAPI, ASP.NET Core, NestJS, Node.js, Express, React, Next.js, Tailwind CSS, Flutter (BLoC)
 
 ### Databases
-PostgreSQL, Oracle (DBA), MySQL, Redis, Vector DBs
+PostgreSQL, Oracle (DBA), SQL Server, MySQL, Redis, Vector DBs
 
 ### Security
-Wazuh, YARA, Suricata, SIEM correlation, firewall log analysis (FortiGate, Palo Alto), Microsoft 365 audit, AES-256-GCM, JWT/RBAC
+Wazuh, YARA, Suricata, SIEM correlation, firewall log analysis (FortiGate, Palo Alto), Microsoft 365 audit, AES-256-GCM, JWT/RBAC, AI governance and threat modelling
 
 ### Infrastructure & Messaging
-Docker, Kubernetes, Linux, systemd, Kafka, RabbitMQ, Celery, Git
+Docker, Kubernetes, Linux, systemd, IIS, Kafka, RabbitMQ, Celery, Git
 
 ### Tools
 Figma, Power BI, Postman
@@ -530,5 +586,6 @@ Research Design, Statistical Analysis, Academic Writing, Data Collection, User S
 - description: Managed visual content and event promotion.
 
 ### Teaching & Mentoring
+- Invited to train EBL Bank IT staff on AI applications, threats, security, privacy, and governance, with a hands-on lab that builds, breaks, and secures a RAG bot (2026)
 - Volunteer course support: prepare lecture materials for a cybersecurity instructor
 - Mentor university students in software development and AI/ML intuition

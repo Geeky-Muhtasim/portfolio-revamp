@@ -228,8 +228,8 @@ export const trials: ReadonlyArray<{
   },
   {
     id: "logs-not-packets",
-    summary: "A mid-build decision to switch AEGIS from packet capture to firewall logs, and the redesign around it.",
-    decision: "Switch AEGIS from packet capture to firewall logs, mid-build.",
+    summary: "A mid-build decision to switch Prohori from packet capture to firewall logs, and the redesign around it.",
+    decision: "Switch Prohori from packet capture to firewall logs, mid-build.",
     fix: "The redesign around it.",
   },
 ];

@@ -98,6 +98,7 @@ export function jsonLd(p: Portfolio) {
         name: seoTitle(p),
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": personId },
+        ...(profile.lastUpdated && { dateModified: profile.lastUpdated }),
         inLanguage: "en",
       },
       person,

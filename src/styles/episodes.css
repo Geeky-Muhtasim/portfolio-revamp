@@ -319,6 +319,9 @@ html:not(.scrub) .eng-board {
 .eng-node-wrap {
   position: absolute;
   translate: -50% -50%;
+  /* Size to the label, not to the room left before the board's edge,
+     so nodes near the right edge wrap exactly like those on the left. */
+  width: max-content;
 }
 .eng-node {
   display: grid;
@@ -1118,6 +1121,7 @@ html.is-powered-off .hud {
   .eng-node-wrap {
     position: static;
     translate: none;
+    width: auto;
   }
   .kind-hub {
     grid-column: 1 / -1;
