@@ -38,7 +38,7 @@ export const statLabels = {
   hIndex: "h-index",
   yearsResearch: "Years in research",
   yearsIndustry: "Years in industry",
-  officialProjects: "Systems shipped at work",
+  officialProjects: "Projects at work",
 } as const;
 
 export const papers = {
