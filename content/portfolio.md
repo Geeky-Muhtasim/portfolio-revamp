@@ -311,7 +311,7 @@ Google Scholar: 36 citations, h-index 3, i10-index 2
   - Real-time liveness detection to prevent spoofing, plus a cloth detection model for dress code compliance
   - Designed the shared hub with Bangladesh Financial Intelligence Unit (BFIU) compliance in mind
   - Integrating biometric fingerprint capture into the onboarding flow
-- impact: Onboarded 10,000+ customers with a 3-minute average KYC time.
+- impact: Customer onboarding now takes about 5 minutes on average.
 
 ### GRC Platform
 - id: off-6
