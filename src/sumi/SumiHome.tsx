@@ -2,7 +2,7 @@ import Image from "next/image";
 import { contact, cv, hero, path, sections, statLabels, ui } from "@/config/sumi";
 import type { Portfolio } from "@/content/schema";
 import { ContactActions } from "./Contact";
-import { currentRoles, pathViews, pubViews, splitName, workViews } from "./data";
+import { pathViews, pubViews, splitName, workViews } from "./data";
 import { Effects } from "./Effects";
 import { Header } from "./Header";
 import { InkTrail } from "./InkTrail";
@@ -31,7 +31,6 @@ function SectionTitle({ id, aside }: { id: (typeof sections)[number]["id"]; asid
 export function SumiHome({ portfolio }: { portfolio: Portfolio }) {
   const { profile, scholar } = portfolio;
   const [first, last] = splitName(profile.name, profile.nickname);
-  const roles = currentRoles(portfolio);
   const pubs = pubViews(portfolio);
   const { featured, rest } = workViews(portfolio);
   const steps = pathViews(portfolio);
@@ -117,14 +116,12 @@ export function SumiHome({ portfolio }: { portfolio: Portfolio }) {
 
             <dl className="meta">
               <div>
-                <dt>Role</dt>
-                {roles.map((r) => (
-                  <dd key={r}>{r}</dd>
-                ))}
+                <dt>{hero.nowLabel}</dt>
+                <dd>{hero.now}</dd>
               </div>
               <div>
-                <dt>Based in</dt>
-                <dd>{profile.location}</dd>
+                <dt>{hero.researchLabel}</dt>
+                <dd>{hero.research}</dd>
               </div>
               <div>
                 <dt>Open to</dt>

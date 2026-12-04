@@ -21,6 +21,11 @@ export const hero = {
   statement:
     "I study how language models understand the people their data leaves out, and I build the AI and security systems a financial institution runs on.",
   openTo: "MSc and PhD positions",
+  /** Hero facts. The title and city already sit under the name, so these say what is not said there. */
+  nowLabel: "Now",
+  now: "Building AI and security systems at Bangladesh Finance PLC",
+  researchLabel: "Research",
+  research: "Bangla NLP, multilingual vision-language models and reinforcement learning",
   /** The ensō around the portrait: one brush stroke, the path still being walked. */
   ensoLabel: "Portrait inside an ensō, a Zen circle drawn in one brush stroke",
   /** 一期一会: one time, one meeting. */
