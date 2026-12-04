@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { gsap } from "gsap";
 import { papers } from "@/config/sumi";
 import type { PubView } from "./data";
 
@@ -12,6 +13,19 @@ export function Publications({ pubs }: { pubs: PubView[] }) {
   const [copied, setCopied] = useState<string | null>(null);
 
   const shown = filter === papers.all ? pubs : pubs.filter((p) => p.type === filter);
+
+  /* A new filter lays the list out again with a short ink stagger instead of a jump. */
+  const list = useRef<HTMLOListElement>(null);
+  const firstFilter = useRef(true);
+  useEffect(() => {
+    if (firstFilter.current) {
+      firstFilter.current = false;
+      return;
+    }
+    if (!document.documentElement.classList.contains("m-on") || !list.current) return;
+    const items = list.current.querySelectorAll(".pub");
+    gsap.fromTo(items, { y: 14, autoAlpha: 0, "--line": 0 }, { y: 0, autoAlpha: 1, "--line": 1, duration: 0.55, stagger: 0.06, ease: "power3.out", clearProps: "transform" });
+  }, [filter]);
 
   const copy = async (p: PubView) => {
     try {
@@ -32,7 +46,7 @@ export function Publications({ pubs }: { pubs: PubView[] }) {
           </button>
         ))}
       </div>
-      <ol className="pubs" style={{ listStyle: "none", margin: "24px 0 0", padding: 0 }}>
+      <ol ref={list} className="pubs" style={{ listStyle: "none", margin: "24px 0 0", padding: 0 }}>
         {shown.map((p) => {
           const isOpen = open === p.id;
           return (

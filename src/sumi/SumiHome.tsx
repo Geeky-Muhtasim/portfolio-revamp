@@ -20,9 +20,14 @@ function SectionTitle({ id, aside }: { id: (typeof sections)[number]["id"]; asid
         <span className="brush" aria-hidden="true">
           {s.kanji}
         </span>
-        <h2>{s.heading}</h2>
+        <h2>
+          <span className="mask">
+            <span>{s.heading}</span>
+          </span>
+        </h2>
       </div>
       {aside}
+      <span className="head-rule" aria-hidden="true" />
     </div>
   );
 }
@@ -79,7 +84,13 @@ export function SumiHome({ portfolio }: { portfolio: Portfolio }) {
                 <h1>
                   <span className="hero-first">{first} </span>
                   <span className="hero-last">
-                    {last}
+                    <span className="hero-chars">
+                      {[...last].map((c, i) => (
+                        <span className="ch" key={i}>
+                          {c}
+                        </span>
+                      ))}
+                    </span>
                     <span className="dot" aria-hidden="true" />
                   </span>
                 </h1>
@@ -175,7 +186,7 @@ export function SumiHome({ portfolio }: { portfolio: Portfolio }) {
             </div>
             <div className="cards">
               {portfolio.researchInterests.map((r, i) => (
-                <article className="card" key={r.title} data-reveal style={{ transitionDelay: `${(i % 3) * 80}ms` }}>
+                <article className="card" key={r.title}>
                   <span className="num">{String(i + 1).padStart(2, "0")}</span>
                   <h3>{r.title}</h3>
                   <p>{r.description}</p>
@@ -201,21 +212,21 @@ export function SumiHome({ portfolio }: { portfolio: Portfolio }) {
                 </p>
               }
             />
-            <div data-reveal>
+            <div>
               <Publications pubs={pubs} />
             </div>
           </section>
 
           <section id="work" className="section">
             <SectionTitle id="work" />
-            <div data-reveal>
+            <div>
               <Work featured={featured} rest={rest} />
             </div>
           </section>
 
           <section id="path" className="section">
             <SectionTitle id="path" />
-            <div className="path" data-reveal>
+            <div className="path">
               <ol className="timeline">
                 {steps.map((s) => (
                   <li key={s.id}>
@@ -230,7 +241,7 @@ export function SumiHome({ portfolio }: { portfolio: Portfolio }) {
                 ))}
               </ol>
               {portfolio.awards.length > 0 && (
-                <div className="recognition">
+                <div className="recognition" data-reveal>
                   <h3>{path.recognition}</h3>
                   <ul>
                     {portfolio.awards.map((a) => (
@@ -247,11 +258,22 @@ export function SumiHome({ portfolio }: { portfolio: Portfolio }) {
             </div>
           </section>
 
-          <section id="contact" className="contact" data-reveal>
+          <section id="contact" className="contact">
             <span className="brush big" aria-hidden="true">
               {heading("contact").kanji}
             </span>
-            <h2>{heading("contact").heading}</h2>
+            <h2>
+              {heading("contact")
+                .heading.split(" ")
+                .map((w, i) => (
+                  <span key={i}>
+                    {i > 0 && " "}
+                    <span className="mask">
+                      <span>{w}</span>
+                    </span>
+                  </span>
+                ))}
+            </h2>
             <p>{contact.line}</p>
             <ContactActions email={profile.email} />
             <a className="chip" href={cv.href} target="_blank" rel="noopener">

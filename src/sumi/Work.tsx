@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { gsap } from "gsap";
 import { work } from "@/config/sumi";
 import type { WorkView } from "./data";
 
@@ -10,6 +11,22 @@ export function Work({ featured, rest }: { featured: WorkView[]; rest: WorkView[
   const [all, setAll] = useState(false);
   const restWork = rest.filter((r) => r.atWork);
   const restOwn = rest.filter((r) => !r.atWork);
+
+  /* An opened project grows to its height instead of snapping open. */
+  const firstOpen = useRef(true);
+  useEffect(() => {
+    if (firstOpen.current) {
+      firstOpen.current = false;
+      return;
+    }
+    const body = open ? document.getElementById(`${open}-body`) : null;
+    if (!body || !document.documentElement.classList.contains("m-on")) return;
+    gsap.fromTo(
+      body,
+      { height: 0, paddingTop: 0, paddingBottom: 0, autoAlpha: 0, overflow: "hidden" },
+      { height: "auto", paddingTop: 4, paddingBottom: 32, autoAlpha: 1, duration: 0.6, ease: "power3.inOut", clearProps: "all" },
+    );
+  }, [open]);
 
   return (
     <>
