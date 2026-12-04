@@ -1,109 +1,67 @@
 @import "tailwindcss";
 @import "../styles/tokens.css";
-@import "../styles/scenes.css";
-@import "../styles/episodes.css";
+@import "../styles/sumi.css";
 
-@theme inline {
-  --color-night-green: var(--night-green);
-  --color-dusk-green: var(--dusk-green);
-  --color-moss: var(--moss);
-  --color-phosphor: var(--phosphor);
-  --color-crimson: var(--crimson);
-  --color-signal-red: var(--signal-red);
-  --color-sunset-amber: var(--sunset-amber);
-  --color-sun-gold: var(--sun-gold);
-  --color-cel-cream: var(--cel-cream);
-  --font-display: var(--font-display);
-  --font-body: var(--font-body);
-  --font-mono: var(--font-mono);
-  --font-bangla: var(--font-bangla);
-  --ease-expo-out: var(--ease-expo-out);
-}
+/*
+ * The site is Sumi: washi, ink and one seal red (src/styles/sumi.css).
+ * tokens.css keeps the earlier palette's tokens and their tests; the earlier
+ * scenes that used them are kept in the repo but no longer on the page.
+ */
 
 @layer base {
   html {
-    background: var(--night-green);
-    color: var(--cel-cream);
-    color-scheme: dark;
+    background: var(--sumi-bg);
+    color: var(--sumi-fg);
     -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
   }
 
   body {
     margin: 0;
-    background: var(--night-green);
-    /* The site speaks in mono; /plain switches to Plex Sans for long reading. */
-    font-family: var(--font-mono);
+    background: var(--sumi-bg);
+    font-family: var(--font-sans);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
-
-  ::selection {
-    background: var(--crimson);
-    color: var(--cel-cream);
-  }
-
-  :focus-visible {
-    outline: var(--focus-ring);
-    outline-offset: 4px;
-  }
-
-  a {
-    color: inherit;
-  }
-
-  /* The reticle replaces the pointer only once it is running. */
-  html.has-reticle,
-  html.has-reticle * {
-    cursor: none !important;
-  }
-
-  /* Lenis */
-  html.lenis,
-  html.lenis body {
-    height: auto;
-  }
-  .lenis.lenis-smooth {
-    scroll-behavior: auto !important;
-  }
-  .lenis.lenis-stopped {
-    overflow: clip;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
   }
 }
 
-/* /plain: readable, nothing more */
+/* /plain: readable, nothing more, in the same ink */
 .plain {
-  font-family: var(--font-body);
-  max-width: var(--measure);
+  font-family: var(--font-sans);
+  color: var(--sumi-fg);
+  max-width: 68ch;
   margin: 0 auto;
-  padding: 3rem var(--space-gutter) 6rem;
+  padding: 3rem var(--sumi-pad) 6rem;
 }
 .plain h1,
 .plain h2,
 .plain h3 {
-  font-family: var(--font-display);
-  font-weight: 500;
+  font-family: var(--font-serif);
+  font-weight: 800;
   line-height: 1.2;
 }
 .plain h1 { font-size: 2.25rem; margin: 0 0 1rem; }
-.plain h2 { font-size: 1.5rem; margin: 3.5rem 0 1rem; padding-top: 1rem; border-top: 1px solid var(--moss); }
+.plain h2 { font-size: 1.5rem; margin: 3.5rem 0 1rem; padding-top: 1rem; border-top: 1px solid var(--sumi-line); }
 .plain h3 { font-size: 1.125rem; margin: 2rem 0 0.5rem; }
-.plain h4 { font: 500 0.8rem/1.4 var(--font-mono); margin: 1rem 0 0.25rem; color: var(--phosphor); text-transform: uppercase; letter-spacing: 0.06em; }
+.plain h4 { font: 700 0.8rem/1.4 var(--font-sans); margin: 1rem 0 0.25rem; color: var(--sumi-pine); text-transform: uppercase; letter-spacing: 0.06em; }
 .plain p, .plain ul, .plain dl, .plain blockquote { margin: 0 0 0.75rem; }
 .plain ul { padding-left: 1.25rem; list-style: disc; }
-.plain dt { font: 400 0.8rem/1.4 var(--font-mono); color: var(--phosphor); margin-top: 0.5rem; }
+.plain dt { font: 500 0.8rem/1.4 var(--font-sans); color: var(--sumi-muted); margin-top: 0.5rem; }
 .plain dd { margin: 0; }
-.plain blockquote { font-family: var(--font-mono); font-size: 1.05rem; color: var(--phosphor); }
+.plain blockquote { font-family: var(--font-serif); font-size: 1.05rem; color: var(--sumi-muted); }
 .plain a { text-decoration: underline; text-underline-offset: 3px; }
-.plain a:hover { color: var(--signal-red); }
+.plain a:hover { color: var(--sumi-red); }
 .plain .plain-inline { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }

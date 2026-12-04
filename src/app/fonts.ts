@@ -1,39 +1,45 @@
-import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import localFont from "next/font/local";
 
 /*
- * Every font is served from this site's own origin: no third-party
- * requests at runtime. next/font downloads and subsets the Google families
- * at build time. Shippori Mincho B1 is a Japanese family whose stock CSS
- * runs to hundreds of slices, so it is a committed Latin-only subset
- * instead (scripts/fetch-fonts.mjs, SIL Open Font License).
+ * Every font is served from this site's own origin and committed under
+ * src/app/fonts/: no third-party requests at build time or runtime. All of
+ * them are SIL Open Font License families (texts beside the files).
  *
- * IBM Plex Mono is the terminal, the vow and the HUD: the first text on
- * screen, so it is preloaded.
+ * Shippori Mincho B1 (the name, headings and paper titles) and Zen Kaku
+ * Gothic New (body) are their Latin subsets from Fontsource. Yuji Syuku,
+ * the brush kanji, is cut down to exactly the characters the site shows,
+ * listed in fonts/yuji-subset.txt (a test checks every kanji is there).
  */
-export const plexMono = IBM_Plex_Mono({
-  weight: ["400", "500"],
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-plex-mono",
-});
 
-/** Title cards and the seal. */
 export const shippori = localFont({
-  src: "./fonts/shippori-mincho-b1-500-latin.woff2",
-  weight: "500",
+  src: [
+    { path: "./fonts/shippori-mincho-b1-500-latin.woff2", weight: "500" },
+    { path: "./fonts/shippori-mincho-b1-600-latin.woff2", weight: "600" },
+    { path: "./fonts/shippori-mincho-b1-800-latin.woff2", weight: "800" },
+  ],
   display: "swap",
   variable: "--font-shippori",
   fallback: ["Times New Roman", "serif"],
 });
 
-/** Longer reading, such as /plain. */
-export const plexSans = IBM_Plex_Sans({
-  weight: ["400", "500"],
-  subsets: ["latin"],
+export const zen = localFont({
+  src: [
+    { path: "./fonts/zen-kaku-gothic-new-400-latin.woff2", weight: "400" },
+    { path: "./fonts/zen-kaku-gothic-new-500-latin.woff2", weight: "500" },
+    { path: "./fonts/zen-kaku-gothic-new-700-latin.woff2", weight: "700" },
+  ],
   display: "swap",
-  preload: false,
-  variable: "--font-plex-sans",
+  variable: "--font-zen",
+  fallback: ["system-ui", "sans-serif"],
+});
+
+/** Brush kanji: section numerals, seals and the night switch. */
+export const yuji = localFont({
+  src: "./fonts/yuji-syuku-400-subset.woff2",
+  weight: "400",
+  display: "swap",
+  variable: "--font-yuji",
+  fallback: ["serif"],
 });
 
 /** Only the Bangla the site shows (scripts/fetch-fonts.mjs, tested against site.ts). */
@@ -46,4 +52,4 @@ export const tiroBangla = localFont({
   fallback: ["serif"],
 });
 
-export const fontVariables = [plexMono, shippori, plexSans, tiroBangla].map((f) => f.variable).join(" ");
+export const fontVariables = [shippori, zen, yuji, tiroBangla].map((f) => f.variable).join(" ");

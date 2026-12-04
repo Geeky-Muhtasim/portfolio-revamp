@@ -21,3 +21,6 @@ docs/
 .venv/
 promo/build/
 promo/out/
+
+# local backups of earlier designs
+backups/

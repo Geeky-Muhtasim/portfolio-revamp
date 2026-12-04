@@ -36,13 +36,26 @@ export function generateMetadata(): Metadata {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#0f2420",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f3ede1" },
+    { media: "(prefers-color-scheme: dark)", color: "#12100d" },
+  ],
+  colorScheme: "light dark",
 };
+
+/*
+ * Before first paint: mark that JavaScript runs (scroll reveals start
+ * hidden only then) and apply the visitor's saved day or night theme, so
+ * the page never flashes the wrong paper.
+ */
+const BEFORE_PAINT = `(function(){var d=document.documentElement;d.classList.add("js");try{if(localStorage.getItem("sumi-theme")==="night")d.dataset.theme="night"}catch(e){}})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={fontVariables} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: BEFORE_PAINT }} />
+      </head>
       <body>{children}</body>
     </html>
   );

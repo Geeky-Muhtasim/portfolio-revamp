@@ -59,6 +59,10 @@ I am passionate about making Large Language Models safer, more interpretable, an
 - icon: users
 - description: Designing and evaluating how people learn, work, and play with AI systems through user studies.
 
+### Reinforcement Learning
+- icon: target
+- description: Newly exploring how agents learn from reward and self-play, starting with a self-improving chess bot that is evaluated against engine opponents and human players.
+
 ---
 
 ## Education

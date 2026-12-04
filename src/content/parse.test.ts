@@ -35,7 +35,7 @@ describe("real portfolio.md", () => {
   it("reads every section", () => {
     expect(portfolio.about).toMatch(/^I build secure/);
     expect(portfolio.researchStatement.length).toBeGreaterThan(100);
-    expect(portfolio.researchInterests).toHaveLength(6);
+    expect(portfolio.researchInterests).toHaveLength(7);
     expect(portfolio.education).toHaveLength(1);
     expect(portfolio.experience).toHaveLength(5);
     expect(portfolio.skills).toHaveLength(8);
