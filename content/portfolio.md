@@ -14,13 +14,13 @@ socials:
   twitter: ""
 stats:
   publications: 5
-  citations: 35          # Google Scholar
-  hIndex: 2
+  citations: 36          # Google Scholar
+  hIndex: 3
   officialProjects: 15
   personalProjects: 7
   yearsIndustry: 1.5     # Apr 2025 to present (1.6 as of Nov 2026)
   yearsResearch: 3       # Sep 2023 to present (3.2 as of Nov 2026)
-lastUpdated: 2026-11-17
+lastUpdated: 2026-12-04
 ---
 
 # Muhtasim Ibteda Shochcho
@@ -163,7 +163,7 @@ I am passionate about making Large Language Models safer, more interpretable, an
 
 ## Publications
 
-Google Scholar: 35 citations, h-index 2, i10-index 2
+Google Scholar: 36 citations, h-index 3, i10-index 2
 
 ### SOMAJGYAAN: A Dataset for Evaluating LLMs on Bangla Culture, Social Knowledge, and Low-Resource Language Adaptation
 - id: pub-1
