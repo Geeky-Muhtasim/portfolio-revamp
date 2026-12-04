@@ -4,7 +4,9 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExter
 import { buddy, sections, ui, type SectionId } from "@/config/sumi";
 import { SECTION_EVENT, isBuddyOn, setBuddyOn, subscribeBuddy } from "./events";
 
-const KATANA_W = 132;
+/** Width of the header katana; a little shorter on narrow screens where only the numerals show. */
+const KATANA_W = 60;
+const KATANA_W_SMALL = 44;
 
 function readTheme(): "day" | "night" {
   return document.documentElement.dataset.theme === "night" ? "night" : "day";
@@ -19,7 +21,7 @@ function subscribeTheme(onChange: () => void) {
 
 /**
  * The header: a small seal, the numbered sections, and a katana that slides
- * under whichever section is on screen, leaving a red cut where it lands.
+ * under whichever section is on screen: the same single ink stroke as the sword buddy.
  */
 export function Header() {
   const [active, setActive] = useState<SectionId | "top">("top");
@@ -55,7 +57,7 @@ export function Header() {
   const place = useCallback(() => {
     const link = active === "top" ? null : links.current[active];
     const width = navRef.current?.offsetWidth ?? 0;
-    const w = window.matchMedia("(max-width: 880px)").matches ? 96 : KATANA_W;
+    const w = window.matchMedia("(max-width: 880px)").matches ? KATANA_W_SMALL : KATANA_W;
     if (!link) {
       setX(0);
       return;
@@ -116,23 +118,13 @@ export function Header() {
             </ul>
             <span className="katana-rail" aria-hidden="true" />
             <span className="katana" aria-hidden="true" style={{ transform: `translateX(${x}px)` }}>
-              <svg viewBox="0 0 240 24">
-                <path d="M74 10.5 Q160 7 238 9 L234 12.5 Q158 12.6 74 14 Z" fill="var(--sumi-steel-blade)" stroke="#5f6668" strokeWidth=".8" />
-                <path d="M80 12 Q120 10.8 150 11.6 T230 10.6" stroke="#8e979a" strokeWidth=".7" fill="none" />
-                <rect x="68" y="8.5" width="6" height="7" rx="1" fill="var(--sumi-gold)" />
-                <ellipse cx="65" cy="12" rx="3" ry="8" fill="#16120f" stroke="var(--sumi-gold)" strokeWidth=".8" />
-                <rect x="16" y="9" width="46" height="6" rx="2.5" fill="#16120f" />
-                <path d="M19 9 L23 15 L27 9 L31 15 L35 9 L39 15 L43 9 L47 15 L51 9 L55 15 L59 9" stroke="#b3262b" strokeWidth="1" fill="none" />
-                <rect x="12" y="8.5" width="5" height="7" rx="1.5" fill="var(--sumi-gold)" />
+              <svg viewBox="0 0 64 8">
+                <rect x="0" y="2.6" width="13" height="2.8" rx="1.4" />
+                <rect x="13.4" y="0.6" width="1.6" height="6.8" rx="0.8" />
+                <path className="steel" d="M16 3.1 L58 3.6 Q62 4 64 4 Q62 4.2 58 4.5 L16 4.9 Z" />
+                <circle className="tassel" cx="1.6" cy="4" r="1.3" />
               </svg>
             </span>
-            {active !== "top" && (
-              <span key={active} className="katana-cut" aria-hidden="true" style={{ transform: `translateX(${x + 16}px)` }}>
-                <svg viewBox="0 0 110 20">
-                  <path d="M0 12 C30 7 70 5 110 4 L109 7 C70 9 30 11 1 15 Z" fill="var(--sumi-red)" />
-                </svg>
-              </span>
-            )}
           </nav>
           <button
             type="button"
@@ -142,10 +134,14 @@ export function Header() {
             aria-label={buddyOn ? buddy.toggleOff : buddy.toggleOn}
             title={buddyOn ? buddy.toggleOff : buddy.toggleOn}
           >
-            <svg viewBox="0 0 40 40" aria-hidden="true">
-              <path d="M12 19 Q26 17.5 38 18.4 L37 21 Q25 20.6 12 21.6 Z" fill="currentColor" opacity=".55" />
-              <ellipse cx="11" cy="20.3" rx="1.6" ry="4.4" fill="var(--sumi-gold)" />
-              <rect x="1" y="18.4" width="9" height="3.8" rx="1.4" fill="#b3262b" />
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              {/* The same ink katana as the buddy, laid on the diagonal and centred in the button. */}
+              <g transform="rotate(-45 12 12)">
+                <rect x="1.5" y="11.1" width="5.4" height="1.8" rx="0.9" fill="currentColor" />
+                <rect x="7.2" y="9.6" width="1" height="4.8" rx="0.5" fill="currentColor" />
+                <path d="M8.6 11.4 L20.6 11.7 Q22.5 12 22.5 12 Q20.6 12.3 20.6 12.3 L8.6 12.6 Z" fill="currentColor" opacity=".75" />
+                <circle cx="2.3" cy="12" r="0.9" fill="var(--sumi-red)" />
+              </g>
             </svg>
           </button>
           <button type="button" className="theme-btn" onClick={toggleTheme} aria-label={theme === "night" ? ui.day : ui.night}>

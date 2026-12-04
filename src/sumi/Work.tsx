@@ -52,6 +52,18 @@ export function Work({ featured, rest }: { featured: WorkView[]; rest: WorkView[
                         ))}
                       </ul>
                     )}
+                    {w.modules.length > 0 && (
+                      <div>
+                        <h4>{work.inside}</h4>
+                        <ul className="modules">
+                          {w.modules.map((m) => (
+                            <li key={m.name}>
+                              <b>{m.name}</b> {m.description}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
                     {w.stack.length > 0 && (
                       <div>
                         <h4>{work.stack}</h4>
@@ -88,8 +100,8 @@ export function Work({ featured, rest }: { featured: WorkView[]; rest: WorkView[
               {restWork.length > 0 && <h4>{work.atWork}</h4>}
               {restWork.map((r) => (
                 <div key={r.id}>
-                  <span>{r.title}</span>
-                  <span>
+                  <span className="mt">{r.title}</span>
+                  <span className="mm">
                     {r.category} · {r.status}
                   </span>
                 </div>
@@ -97,8 +109,8 @@ export function Work({ featured, rest }: { featured: WorkView[]; rest: WorkView[
               {restOwn.length > 0 && <h4>{work.ownWork}</h4>}
               {restOwn.map((r) => (
                 <div key={r.id}>
-                  <span>{r.title}</span>
-                  <span>
+                  <span className="mt">{r.title}</span>
+                  <span className="mm">
                     {r.category} · {r.status}
                   </span>
                 </div>

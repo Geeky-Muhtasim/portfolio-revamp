@@ -35,7 +35,7 @@ describe("real portfolio.md", () => {
   it("reads every section", () => {
     expect(portfolio.about).toMatch(/^I build secure/);
     expect(portfolio.researchStatement.length).toBeGreaterThan(100);
-    expect(portfolio.researchInterests).toHaveLength(7);
+    expect(portfolio.researchInterests).toHaveLength(8);
     expect(portfolio.education).toHaveLength(1);
     expect(portfolio.experience).toHaveLength(5);
     expect(portfolio.skills).toHaveLength(8);
@@ -77,8 +77,8 @@ describe("real portfolio.md", () => {
   it("parses periods in every form the file uses", () => {
     const off = Object.fromEntries(portfolio.officialProjects.map((p) => [p.id, p]));
     expect(off["off-1"]!.period).toMatchObject({ start: { year: 2026, month: 7 }, end: "present" });
-    expect(off["off-4"]!.period.end).toBe("present"); // "April 2025 – present"
-    expect(off["off-5"]!.period).toMatchObject({ start: { year: 2025, month: 10 }, end: null });
+    expect(off["off-6"]!.period.end).toBe("present"); // "September 2025 – present", lower case
+    expect(off["off-13"]!.period).toMatchObject({ start: { year: 2025, month: 6 }, end: null }); // "June 2025", one month
     expect(off["off-12"]!.period).toMatchObject({ start: { year: 2025, month: 5 }, end: { year: 2026 } }); // hyphen
     expect(portfolio.education[0]!.period).toMatchObject({
       start: { year: 2020, month: 1 },
@@ -88,7 +88,8 @@ describe("real portfolio.md", () => {
 
   it("reads nested lists and module maps", () => {
     const finx = byTitle(portfolio.officialProjects, "FinX360 Digital Ecosystem");
-    expect(finx.modules.map((m) => m.name)).toEqual(["DigiTion", "DGdocX", "PMS", "LMS"]);
+    expect(finx.modules.map((m) => m.name)).toEqual(["DigiTion", "DGdocX", "PMS", "LMS", "Meeting Minutes Generator (in development)"]);
+    expect(byTitle(portfolio.officialProjects, "GRC Platform").modules.map((m) => m.name)).toEqual(["ICT Risk Inspection", "Audit Management"]);
     const prohori = byTitle(portfolio.officialProjects, "BFL Prohori: SIEM & SOC Platform");
     expect(prohori.highlights).toHaveLength(6);
     expect(prohori.featured).toBe(true);
@@ -96,7 +97,8 @@ describe("real portfolio.md", () => {
   });
 
   it("keeps a description that merely starts with a quote", () => {
-    const netscope = portfolio.personalProjects.find((p) => p.id === "per-3")!;
+    const prohori = portfolio.officialProjects.find((p) => p.id === "off-1")!;
+    const netscope = prohori.modules.find((m) => m.name === "NETSCOPE")!;
     expect(netscope.description.startsWith('"Wireshark, but animated." A Matrix-style')).toBe(true);
   });
 

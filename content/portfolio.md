@@ -2,7 +2,7 @@
 name: Muhtasim Ibteda Shochcho
 shortName: Muhtasim I.
 nickname: Shochcho
-title: AI-Enabled Software Engineer & NLP Researcher
+title: AI Engineer & NLP Researcher
 tagline: Seeking MSc/PhD opportunities in NLP, Language Modeling, Mechanistic Interpretability, AI in Education, AI in Cybersecurity, and HCI.
 location: Dhaka, Bangladesh
 email: sho25100@gmail.com
@@ -12,12 +12,16 @@ socials:
   linkedin: https://linkedin.com/in/mtibteda
   scholar: https://scholar.google.com/citations?user=mBApasAAAAAJ&hl=en
   twitter: ""
+  orcid: https://orcid.org/0009-0006-7478-0849
+  acl: https://aclanthology.org/people/muhtasim-ibteda-shochcho
+  dblp: https://dblp.org/pid/356/7094
+  huggingface: https://huggingface.co/geekym15
 stats:
   publications: 5
   citations: 36          # Google Scholar
   hIndex: 3
-  officialProjects: 15
-  personalProjects: 7
+  officialProjects: 13
+  personalProjects: 8
   yearsIndustry: 1.5     # Apr 2025 to present (1.6 as of Nov 2026)
   yearsResearch: 3       # Sep 2023 to present (3.2 as of Nov 2026)
 lastUpdated: 2026-12-04
@@ -27,7 +31,7 @@ lastUpdated: 2026-12-04
 
 ## About
 
-I build secure, production-grade systems for the financial sector by day and study how language models work by night. At Bangladesh Finance PLC I design and ship the software behind the company's move from paper to paperless: digital onboarding, document tracking, audit automation, and an in-house security operations platform. As an applied NLP researcher at CCDS, Independent University, Bangladesh, I work on LLM evaluation for Bangla, AI tutoring, and educational NLP.
+I build secure, production-grade systems for the financial sector by day and study how language models work by night. At Bangladesh Finance PLC I design and ship the software behind the company's move from paper to paperless: digital onboarding, document tracking, audit automation, and an in-house security operations platform. From 2023 to 2025 I was an applied NLP researcher at CCDS, Independent University, Bangladesh, working on LLM evaluation for Bangla, AI tutoring, and educational NLP. Today I continue that research independently, on romanized input in multilingual vision-language models, adversarial Bangla prompts, and reinforcement learning.
 
 ## Research Statement
 
@@ -59,9 +63,13 @@ I am passionate about making Large Language Models safer, more interpretable, an
 - icon: users
 - description: Designing and evaluating how people learn, work, and play with AI systems through user studies.
 
+### Multilingual Vision-Language Models
+- icon: image
+- description: Why open multilingual vision-language models lose accuracy on romanized Bangla compared with native script, and tokenization and layer-level fixes that close the gap.
+
 ### Reinforcement Learning
 - icon: target
-- description: Newly exploring how agents learn from reward and self-play, starting with a self-improving chess bot that is evaluated against engine opponents and human players.
+- description: Reinforcement learning for decision making and control, and safe, robust learning-based autonomy. Exploring it hands-on with a self-improving chess bot evaluated against engine opponents and human players.
 
 ---
 
@@ -89,11 +97,14 @@ I am passionate about making Large Language Models safer, more interpretable, an
   - Architected and built BFL Prohori (formerly AEGIS), a self-hosted SIEM and SOC platform on Wazuh that unifies endpoint, firewall, and Microsoft 365 telemetry with explainable incident correlation and risk scoring
   - Contributed to FinX360, the company's digital ecosystem fronting 20 applications, including DigiTion, DGdocX, PMS, and the Lead Management System
   - Built the eKYC platform (FastAPI, AES-256-GCM encryption, JWT/RBAC, Election Commission NID API, OCR, maker-checker workflow) and designed a shared eKYC hub for three group entities with BFIU compliance in mind
-  - Built the Smart Audit Management System, GRC, DGServices centralized authentication, and IT asset management
+  - Built the GRC Platform, including its ICT risk inspection and audit management modules, and IT asset management
   - Solo-built PMS V2 (ASP.NET Core 8, SQL Server), replacing an Excel-based appraisal process for 205 users
   - Solo-built the Cyber Security Awareness Quiz Portal, completed by all employees and reused every October
-  - Leading backend development for FINIX (Admin and Customer Portals), a Phishing Automation System for the October Cyber Security Awareness program, and a Meeting Minutes Generator
+  - Leading backend development for FINIX (Admin and Customer Portals) and a Phishing Automation System for the October Cyber Security Awareness program
+  - Backend developer for DGDocX V2 and for the Meeting Minutes Generator, a meeting management module for FinX360
   - Produced deepfake awareness content for Cyber Security Awareness Month 2026 and drafted an AI Governance and Threat Modelling Framework
+  - Contributed to revamping the company's ICT Security Policy, mapped to the Bangladesh Bank ICT Security Guideline and ISO/IEC 27001
+  - Drafted an AI Governance Framework for the company
   - Taking on Oracle DBA ownership of the Core Banking System (CBS)
   - Produced technical documentation and architecture diagrams for the audit committee
 - techStack: FastAPI, Python, Go, C#, ASP.NET Core, Node.js, PostgreSQL, Oracle, SQL Server, Flutter, React, Next.js, Wazuh, YARA, Celery, RabbitMQ, LangChain, Groq, RAG Pipelines, JWT Auth, IIS
@@ -109,7 +120,7 @@ I am passionate about making Large Language Models safer, more interpretable, an
 - type: Internship
 - description: Contributed to enterprise audit automation, internal inspection tools, and secure customer onboarding modules using AI-assisted workflows.
 - responsibilities:
-  - Helped build the Smart Audit Management System with automated rule-based findings from policy documents
+  - Helped build the Smart Audit Management System (now the audit management module of the GRC Platform) with automated rule-based findings from policy documents
   - Enhanced the Lead Management System with OTP login, role control, and high-security activity logging
   - Developed eKYC modules including cloth detection, OCR-based NID extraction, and liveness verification
   - Supported backend architecture improvements for enterprise-grade reliability and security
@@ -121,9 +132,9 @@ I am passionate about making Large Language Models safer, more interpretable, an
 ### Research Intern
 - organization: Center for Computational & Data Sciences (CCDS), IUB
 - location: Dhaka, Bangladesh
-- period: Jan 2025 – Present
+- period: Dec 2024 – Aug 2025
 - type: Research
-- description: Conducting research on NLP, LLMs, and educational AI with a focus on Bangla and AI-powered tutoring systems.
+- description: Worked on NLP for education and Bangla language processing, including the BEA 2025 and BLP-2025 shared tasks and the SOMAJGYAAN dataset.
 - responsibilities:
   - Developed the SOMAJGYAAN dataset for evaluating LLMs on Bangla culture and social knowledge
   - Participated in the BEA 2025 and BLP-2025 shared tasks on educational feedback and code generation
@@ -138,7 +149,7 @@ I am passionate about making Large Language Models safer, more interpretable, an
 ### Undergraduate Researcher
 - organization: Center for Computational & Data Sciences (CCDS), IUB
 - location: Dhaka, Bangladesh
-- period: Sep 2023 – Dec 2024
+- period: Oct 2023 – Nov 2024
 - type: Research
 - description: Undergraduate thesis on LLM-powered Python tutoring and human-AI interaction in learning environments.
 - responsibilities:
@@ -260,6 +271,8 @@ Google Scholar: 36 citations, h-index 3, i10-index 2
   - Versioned, replayable risk scoring (0-100) weighs activity diversity, source diversity, severity, and burst compression, with damping for high-volume noise; high-risk incidents are written back to the Wazuh dashboard
   - Explainable by construction, with no LLM or GPU dependency
   - High-level design mapped to the Bangladesh Bank ICT Security Guideline v4.0
+- modules:
+  - NETSCOPE: "Wireshark, but animated." A Matrix-style view of IP-to-IP traffic on the LAN, drawn live from firewall logs instead of packet capture
 - impact: Live and used by IT staff in place of manual log review. Processed hundreds of thousands of events during the pilot and surfaced real, previously unseen security findings for the network team. Domain controller integration is planned next.
 - links: github: "" # Private
 
@@ -270,12 +283,13 @@ Google Scholar: 36 citations, h-index 3, i10-index 2
 - role: Developer, IT Division team
 - period: September 2025 – Present
 - status: Live
-- description: Bangladesh Finance PLC's in-house digital ecosystem, a single portal fronting 20 applications (13 internal systems and 7 external links). It began during COVID as a business continuity tool and grew into the backbone of the company's paperless operations.
+- description: Bangladesh Finance PLC's in-house digital ecosystem (also known as DGServices), a single portal fronting 20 applications (13 internal systems and 7 external links). It began during COVID as a business continuity tool and grew into the backbone of the company's paperless operations.
 - modules:
   - DigiTion: approvals, digital memos, DVR, loan and EMI monitoring, NID verification, case management
   - DGdocX: QR-based physical document tracking with check-in and check-out
   - PMS: KPI/KRA and appraisal lifecycle
   - LMS: lead management for Relationship Managers
+  - Meeting Minutes Generator (in development): minutes, room booking and meeting scheduling
 - techStack: FastAPI, PostgreSQL, React, Flutter
 - impact: Core of the company's paper-to-paperless transformation.
 
@@ -286,9 +300,12 @@ Google Scholar: 36 citations, h-index 3, i10-index 2
 - role: Full-Stack Developer
 - period: September 2025 – Present
 - status: Live
-- description: Mobile and backend KYC solution with face verification, liveness detection, OCR-based NID extraction, and document validation, extended into a shared eKYC hub architecture for three group entities (BFL, BFCL, BFSL).
-- techStack: Flutter, FastAPI, ML Kit, EasyOCR, Groq, Celery, RabbitMQ, PostgreSQL, Firebase
+- description: In-house eKYC system with a custom OCR engine that runs on CPU for National ID (NID) data extraction, face detection and face matching for identity verification, liveness detection and document validation, extended into a shared eKYC hub architecture for three group entities (BFL, BFCL, BFSL).
+- techStack: Flutter, FastAPI, PyTorch, CenterNet, CRNN-CTC, INT8 quantization, ML Kit, Celery, RabbitMQ, PostgreSQL, Firebase
 - highlights:
+  - In-house NID OCR: five small models trained from scratch. A CenterNet-style card detector and field localizer share a MobileNetV2-style backbone (depthwise separable and dilated convolutions, feature pyramid back to stride 4); the detector regresses all four corners from the card centre, so it handles several cards and hidden corners
+  - A 16-class classifier (four layouts times four rotations) gives side, orientation and layout in one prediction; the field localizer has one heatmap per field type, so decoding is peak finding with no anchor boxes or NMS
+  - Three CRNN-CTC readers for Bangla, English and digits, about 1M parameters each and quantized to INT8; the full pipeline runs in about 140 ms per front and back pair on one CPU thread
   - AES-256-GCM encryption for customer data, JWT with role-based access control
   - Election Commission NID API integration and maker-checker approval workflow
   - Real-time liveness detection to prevent spoofing, plus a cloth detection model for dress code compliance
@@ -296,47 +313,18 @@ Google Scholar: 36 citations, h-index 3, i10-index 2
   - Integrating biometric fingerprint capture into the onboarding flow
 - impact: Onboarded 10,000+ customers with a 3-minute average KYC time.
 
-### Smart Audit Management System
-- id: off-4
-- category: Enterprise & FinTech
-- role: Developer
-- period: April 2025 – present
-- status: Live
-- description: Compliance and audit management platform with rule-based findings from policy documents, risk assessment, role-based access, analytics, and automated audit trails.
-- techStack: FastAPI, PostgreSQL, React
-- highlights:
-  - Automated rule-based findings across multiple policy documents
-  - Role-based access control for auditors and reviewers
-  - Analytics dashboard and full audit trail
-- impact: 60% faster audit cycles; 500+ audit documents processed monthly.
-
-### Smart ICT Risk Inspection Tool
-- id: off-5
-- category: Cybersecurity & Compliance
-- role: Developer
-- period: October 2025
-- status: Live
-- description: Structured ICT risk inspection with scoring, reporting, and automated inspection summaries.
-- techStack: FastAPI, PostgreSQL, React
-- impact: Used across branches for ICT inspections.
-
 ### GRC Platform
 - id: off-6
 - category: Cybersecurity & Compliance
 - role: Developer
 - period: September 2025 – present
 - status: Live
-- description: Governance, risk, and compliance system covering ICT, Core Banking System, and ISO 27001 controls, supporting the company's regulatory and internal control processes. Solo-built.
+- description: Governance, risk, and compliance system covering ICT, Core Banking System, and ISO 27001 controls, supporting the company's regulatory and internal control processes. Solo-built, with ICT risk inspection and audit management as modules inside it.
+- modules:
+  - ICT Risk Inspection: structured ICT risk inspections with scoring, reporting, and automated inspection summaries, used across branches
+  - Audit Management: rule-based findings from policy documents, risk assessment, role-based access for auditors and reviewers, analytics, and a full audit trail
 - techStack: FastAPI, PostgreSQL, React, TypeScript, IIS
-
-### DGServices: Centralized Authentication
-- id: off-7
-- category: Security & Identity
-- role: Developer
-- period: 2026
-- status: In development
-- description: Single sign-on and centralized authentication service shared across the company's internal applications.
-- techStack: FastAPI, PostgreSQL, JWT
+- impact: 60% faster audit cycles; 500+ audit documents processed monthly; ICT inspections run across branches.
 
 ### Phishing Automation System
 - id: off-8
@@ -361,11 +349,11 @@ Google Scholar: 36 citations, h-index 3, i10-index 2
 
 ### Meeting Minutes Generator
 - id: off-10
-- category: AI & NLP Systems
+- category: Enterprise & FinTech (FinX360 module)
 - role: Backend Developer
 - period: March 2026 – Present
 - status: In development
-- description: Backend for automated generation of structured meeting minutes.
+- description: A comprehensive meeting management module for FinX360: minutes from different kinds of meetings, meeting room booking, meeting scheduling, and the rest of what a meeting system needs, in one place.
 
 ### Lead Management System
 - id: off-11
@@ -391,18 +379,14 @@ Google Scholar: 36 citations, h-index 3, i10-index 2
 - techStack: FastAPI, PostgreSQL, React, TypeScript
 - impact: 200+ assets tracked across departments; used by IT staff and the auditor.
 
-### XBroker: AI-Powered Broker Portfolio Analyzer
+### XBroker PDF Merger
 - id: off-13
-- category: AI & NLP Systems
+- category: Document Tools
 - role: Lead Developer
 - period: June 2025
 - status: Live
-- description: PDF ingestion and AI summarization system that generates structured broker profiles and insights.
-- techStack: Python, FastAPI, LangChain, PostgreSQL, RAG, OpenAI
-- highlights:
-  - PDF parsing pipeline for unstructured broker documents
-  - RAG-based portfolio summarization into structured JSON profiles
-- impact: 500+ broker portfolios processed; manual profile work reduced by 80%.
+- description: An internal tool that analyzes broker portfolio PDFs and merges them into one consolidated document.
+- techStack: Python, FastAPI
 
 ### PMS V2: Performance Management System
 - id: off-14
@@ -413,6 +397,14 @@ Google Scholar: 36 citations, h-index 3, i10-index 2
 - description: Enterprise performance management system covering the KPI/KRA and appraisal lifecycle, replacing a manual Excel-based appraisal process.
 - techStack: C#, ASP.NET Core 8, SQL Server
 - impact: Live for 205 users.
+
+### DGDocX V2
+- id: off-16
+- category: Enterprise & FinTech
+- role: Backend Developer
+- period: 2026 – Present
+- status: In development
+- description: The second version of DGDocX, FinX360's QR-based system for tracking physical documents and files, with check-in and check-out.
 
 ### Cyber Security Awareness Quiz Portal
 - id: off-15
@@ -443,7 +435,7 @@ Google Scholar: 36 citations, h-index 3, i10-index 2
   - Controlled user study published at CHI 2025 Extended Abstracts
 - impact: About 35% improvement in learning outcomes compared to traditional methods.
 
-### Telemedicine & Healthcare Consultation Platform
+### DocTalk: Telemedicine & Healthcare Consultation Platform
 - id: per-2
 - featured: true
 - category: HealthTech
@@ -457,18 +449,6 @@ Google Scholar: 36 citations, h-index 3, i10-index 2
   - Order service designed as a saga state machine with a transactional outbox and Kafka-driven notifications
   - Hosted-checkout payment integration with idempotent, independently verified webhooks
   - Prescription-to-pharmacy flow that converts dosage and duration into orderable quantities
-
-### NETSCOPE: Animated Network Traffic Visualizer
-- id: per-3
-- category: Cybersecurity & Visualization
-- role: Designer & Developer
-- period: August 2026 – Present
-- status: In design
-- description: "Wireshark, but animated." A Matrix-style visualizer that renders IP-to-IP traffic on a LAN in real time, driven by firewall logs instead of packet capture.
-- techStack: Go, React, Tailwind CSS, Canvas, PostgreSQL
-- highlights:
-  - Builds on the normalized security records produced by BFL Prohori
-  - Strict performance budgets and a six-phase build plan
 
 ### DSE Explainable Signal Indicator
 - id: per-5
@@ -501,6 +481,29 @@ Google Scholar: 36 citations, h-index 3, i10-index 2
 - status: In development
 - description: A self-improving chess bot targeting roughly 1800 to 2000 Elo, evaluated against chess.com computer bots and tested with human players for a Human-AI Interaction study.
 - techStack: Python, PyTorch
+
+### Romanized Input in Multilingual Vision-Language Models
+- id: per-8
+- featured: true
+- category: Research (target: ACL 2027)
+- role: Lead Researcher
+- period: 2026 – Present
+- status: In progress
+- description: Studying why open multilingual vision-language models (Gemma, Qwen) lose accuracy on romanized Bangla compared with native script on Bangla VQA datasets, and testing tokenization and layer-level fixes.
+- techStack: Python, PyTorch, Hugging Face Transformers
+- highlights:
+  - Bangla VQA benchmarks in native script and romanized form
+  - Open-weight models only, run locally on a single GPU
+  - Planned fixes at the tokenizer and at the layers where the two scripts diverge
+
+### BanglaKnight: BLP-2027 Shared Task 1
+- id: per-9
+- category: Research (shared task)
+- role: Team AlphaBorno
+- period: 2026 – Present
+- status: In progress
+- description: Adversarial Bangla prompt classification for the BLP-2027 workshop's BanglaKnight shared task.
+- techStack: Python, PyTorch, Hugging Face Transformers
 
 ### Malaria Risk Prediction (Omdena)
 - id: per-4

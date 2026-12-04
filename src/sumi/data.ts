@@ -78,6 +78,8 @@ export interface WorkView {
   period: string;
   description: string;
   highlights: string[];
+  /** Named parts of the system, such as Prohori's NETSCOPE or GRC's audit module. */
+  modules: Array<{ name: string; description: string }>;
   impact?: string;
   stack: string[];
   links: Array<{ label: string; href: string }>;
@@ -93,7 +95,8 @@ function workView(x: Project, atWork: boolean): WorkView {
     role: x.role,
     period: x.period.raw,
     description: x.description,
-    highlights: x.highlights.length ? x.highlights : x.modules.map((m) => `${m.name}: ${m.description}`),
+    highlights: x.highlights,
+    modules: x.modules,
     impact: x.impact,
     stack: x.techStack,
     links: Object.entries(x.links)

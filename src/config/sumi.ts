@@ -52,12 +52,19 @@ export const work = {
   showLess: "Show fewer",
   impact: "Impact",
   stack: "Stack",
+  inside: "Inside",
   atWork: "At Bangladesh Finance PLC",
   ownWork: "Research, client and personal",
 } as const;
 
 export const path = {
   recognition: "Recognition",
+} as const;
+
+/** The CV, a file in public/. Rebuild it when portfolio.md changes. */
+export const cv = {
+  href: "/Muhtasim-Ibteda-Shochcho-CV.pdf",
+  label: "CV (PDF)",
 } as const;
 
 export const contact = {
@@ -116,7 +123,7 @@ export const kage = {
 export const buddy = {
   toggleOn: "Turn the sword buddy on",
   toggleOff: "Turn the sword buddy off",
-  hello: "Kage here. Click to cut, double click to spin, hold to charge.",
+  hello: "Kage here. Click to cut, double click to spin, press and hold to draw.",
   combo: ["Two cuts.", "Three in a row. Clean.", "Five. You've done this before.", "Ten. Kage bows."],
   charged: "Charged. Let go.",
   cross: "Cross cut.",

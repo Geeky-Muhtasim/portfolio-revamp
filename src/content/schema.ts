@@ -35,6 +35,11 @@ export const profileSchema = z.strictObject({
     linkedin: url.optional(),
     scholar: url.optional(),
     twitter: url.optional(),
+    /** Research identity profiles: they help search engines tie every paper to this one person. */
+    orcid: url.optional(),
+    acl: url.optional(),
+    dblp: url.optional(),
+    huggingface: url.optional(),
   }),
   stats: z.strictObject({
     publications: z.number().int().nonnegative(),

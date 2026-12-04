@@ -1,27 +1,65 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { buddy, kage, type SectionId } from "@/config/sumi";
-import { SECTION_EVENT, isBuddyOn, subscribeBuddy } from "./events";
+import { buddy, kage } from "@/config/sumi";
+import { isBuddyOn, subscribeBuddy } from "./events";
 import { Kage } from "./Kage";
 
-/** The katana hangs from just below and right of the pointer, blade pointing down-right. */
-const HANG = { x: 12, y: 16 };
-const REST_ANGLE = 48;
-const HOLD_MS = 420;
-const IDLE_MS = 6000;
-const INTERACTIVE = "a, button, input, select, textarea, label, summary, [role='button']";
+/*
+ * The sword buddy: one ink stroke of a katana that keeps you company.
+ *
+ * Everything moves through one animation loop so the poses blend instead
+ * of snapping: a spring follows the pointer, the blade trails behind the
+ * motion and tilts as you scroll, and each action (cut, spin, quick draw)
+ * is an angle curve laid over that. It never takes a click from the page:
+ * it only reacts to the clicks you make.
+ *
+ *   move          follows, trailing behind like something carried
+ *   click         a short cut where you clicked; three in a row cut red
+ *   double click  a full turn
+ *   press, hold   a ring fills around the pointer; let go for a quick draw
+ *   drag          steps aside while you select text
+ *   link, button  turns to point at it
+ *   scroll        tilts against the scroll
+ *   rest          after a few still seconds it lowers and fades a little
+ */
 
-type Act = "" | "slash" | "spin" | "charge" | "cross" | "bow" | "rest";
-interface Mark {
+const GRIP = { x: 16, y: 18 };
+const REST = 42;
+const HOLD_MS = 320;
+const CHARGE_MS = 520;
+const IDLE_MS = 5000;
+const DRAG_PX = 6;
+const INTERACTIVE = "a, button, input, select, textarea, label, summary, [role='button']";
+const HELLO_KEY = "sumi-buddy-hello";
+
+type ActionName = "cut" | "spin" | "draw";
+/** Angle offsets (degrees) at points in time (0 to 1) for each action. */
+const CURVES: Record<ActionName, { ms: number; keys: Array<[number, number]> }> = {
+  cut: { ms: 300, keys: [[0, 0], [0.3, -70], [0.68, 58], [1, 0]] },
+  spin: { ms: 620, keys: [[0, 0], [1, 360]] },
+  draw: { ms: 440, keys: [[0, -95], [0.42, 88], [1, 0]] },
+};
+
+const smooth = (t: number) => t * t * (3 - 2 * t);
+function curveAt(keys: Array<[number, number]>, t: number) {
+  for (let i = 1; i < keys.length; i++) {
+    const [t1, v1] = keys[i]!;
+    const [t0, v0] = keys[i - 1]!;
+    if (t <= t1) return v0 + (v1 - v0) * smooth((t - t0) / (t1 - t0 || 1));
+  }
+  return keys.at(-1)![1];
+}
+
+interface Cut {
   id: number;
   x: number;
   y: number;
   r: number;
-  big: boolean;
+  long: boolean;
+  red: boolean;
 }
 
-/** Not a touch screen, and motion is welcome. The buddy still waits for a real mouse to move before it appears. */
 const FOLLOW_QUERY = "not all and (pointer: coarse)";
 function canFollow() {
   return window.matchMedia(FOLLOW_QUERY).matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -32,13 +70,7 @@ function subscribeMedia(onChange: () => void) {
   return () => mq.removeEventListener("change", onChange);
 }
 
-/**
- * Where a mouse is, Kage's katana follows it like a companion: it trails a
- * little behind, leans into the motion, cuts where you click, spins on a
- * double click, charges while the button is held, bows to links and
- * buttons, and rests when you stop. Touch screens and reduced motion get
- * the quiet corner Kage instead.
- */
+/** Mouse and trackpad visitors get the buddy; touch screens and reduced motion get the quiet corner Kage. */
 export function SwordBuddy() {
   const follow = useSyncExternalStore(subscribeMedia, canFollow, () => false);
   const on = useSyncExternalStore(subscribeBuddy, isBuddyOn, () => true);
@@ -49,72 +81,94 @@ export function SwordBuddy() {
 
 function Buddy() {
   const wrap = useRef<HTMLDivElement>(null);
-  const sword = useRef<HTMLDivElement>(null);
-  const [marks, setMarks] = useState<Mark[]>([]);
-  const [say, setSay] = useState<string>(buddy.hello);
+  const blade = useRef<HTMLDivElement>(null);
+  const ring = useRef<HTMLDivElement>(null);
+  const [cuts, setCuts] = useState<Cut[]>([]);
+  const [hello, setHello] = useState(false);
 
   useEffect(() => {
     const el = wrap.current;
-    const blade = sword.current;
-    if (!el || !blade) return;
+    const sword = blade.current;
+    const charge = ring.current;
+    if (!el || !sword || !charge) return;
 
-    const target = { x: -100, y: -100 };
-    const pos = { x: -100, y: -100 };
-    let lean = 0;
+    const target = { x: -200, y: -200 };
+    const pos = { x: -200, y: -200 };
+    const vel = { x: 0, y: 0 };
+    let angle = REST;
+    let spinBase = 0;
+    let aim: number | null = null;
+    let scrollKick = 0;
     let seen = false;
-    let raf = 0;
-    let idle = 0;
-    let hold = 0;
+    let action: { name: ActionName; start: number } | null = null;
+    let down: { x: number; y: number } | null = null;
+    let charging = false;
     let charged = false;
-    let combo = 0;
-    let comboTimer = 0;
-    let sayTimer = 0;
-    let markId = 0;
+    let dragging = false;
+    let streak = 0;
+    let lastCut = 0;
+    let idleTimer = 0;
+    let holdTimer = 0;
+    let chargeTimer = 0;
+    let helloTimer = 0;
+    let cutId = 0;
+    let raf = 0;
+    let lastScroll = window.scrollY;
 
-    const speak = (text: string, ms = 2600) => {
-      setSay(text);
-      window.clearTimeout(sayTimer);
-      sayTimer = window.setTimeout(() => setSay(""), ms);
-    };
-    speak(buddy.hello, 4200);
-
-    /** Restart a CSS action even when it is the same one twice in a row. */
-    const act = (name: Act) => {
-      blade.dataset.act = "";
-      void blade.offsetWidth;
-      blade.dataset.act = name;
+    const setMode = (mode: string) => {
+      el.dataset.mode = mode;
     };
 
-    const cut = (x: number, y: number, big: boolean) => {
-      const base = Math.random() * 50 - 35;
-      const add = (r: number) => {
-        const id = ++markId;
-        setMarks((m) => [...m.slice(-8), { id, x, y, r, big }]);
-        window.setTimeout(() => setMarks((m) => m.filter((k) => k.id !== id)), 1100);
-      };
-      add(base);
-      if (big) add(base + 90);
+    const play = (name: ActionName) => {
+      action = { name, start: performance.now() };
+    };
+
+    const addCut = (x: number, y: number, r: number, long: boolean, red: boolean) => {
+      const id = ++cutId;
+      setCuts((c) => [...c.slice(-6), { id, x, y, r, long, red }]);
+      window.setTimeout(() => setCuts((c) => c.filter((k) => k.id !== id)), 900);
     };
 
     const wake = () => {
-      window.clearTimeout(idle);
-      if (blade.dataset.act === "rest") blade.dataset.act = "";
-      idle = window.setTimeout(() => {
-        act("rest");
-        speak(buddy.rest, 3000);
-      }, IDLE_MS);
+      window.clearTimeout(idleTimer);
+      if (el.dataset.mode === "rest") setMode("");
+      idleTimer = window.setTimeout(() => setMode("rest"), IDLE_MS);
     };
 
-    const frame = () => {
-      const dx = target.x - pos.x;
-      const dy = target.y - pos.y;
-      pos.x += dx * 0.2;
-      pos.y += dy * 0.2;
-      // Lean against the direction of travel, like something carried.
-      const want = Math.max(-32, Math.min(32, -dx * 0.9));
-      lean += (want - lean) * 0.15;
-      el.style.transform = `translate3d(${pos.x + HANG.x}px, ${pos.y + HANG.y}px, 0)`;
-      el.style.setProperty("--lean", `${REST_ANGLE + lean}deg`);
+    const frame = (now: number) => {
+      // Spring toward the pointer: a little overshoot, then settle.
+      vel.x = (vel.x + (target.x - pos.x) * 0.14) * 0.7;
+      vel.y = (vel.y + (target.y - pos.y) * 0.14) * 0.7;
+      pos.x += vel.x;
+      pos.y += vel.y;
+
+      // The blade trails behind the motion; pointing at a link wins over trailing.
+      const trail = Math.max(-38, Math.min(38, -vel.x * 2.2 + vel.y * 0.8));
+      const want = aim ?? REST + trail + scrollKick;
+      angle += (want - angle) * 0.18;
+      scrollKick *= 0.9;
+
+      let offset = 0;
+      let lunge = 0;
+      if (action) {
+        const { ms, keys } = CURVES[action.name];
+        const t = (now - action.start) / ms;
+        if (t >= 1) {
+          action = null;
+        } else {
+          offset = curveAt(keys, t);
+          if (action.name === "draw") lunge = Math.sin(Math.PI * t) * 26;
+        }
+      } else if (charging) {
+        offset = -80 + Math.sin(now / 28) * 1.5;
+      }
+      spinBase %= 360;
+
+      const a = angle + offset + spinBase;
+      const rad = (a * Math.PI) / 180;
+      el.style.transform = `translate3d(${pos.x + GRIP.x + Math.cos(rad) * lunge}px, ${pos.y + GRIP.y + Math.sin(rad) * lunge}px, 0)`;
+      sword.style.transform = `rotate(${a}deg)`;
+      charge.style.transform = `translate3d(${target.x}px, ${target.y}px, 0)`;
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
@@ -128,113 +182,161 @@ function Buddy() {
         pos.x = target.x;
         pos.y = target.y;
         el.dataset.seen = "true";
+        try {
+          if (!sessionStorage.getItem(HELLO_KEY)) {
+            sessionStorage.setItem(HELLO_KEY, "1");
+            setHello(true);
+            helloTimer = window.setTimeout(() => setHello(false), 4200);
+          }
+        } catch {
+          /* no storage: skip the greeting */
+        }
+      }
+      if (down && !dragging && Math.hypot(e.clientX - down.x, e.clientY - down.y) > DRAG_PX) {
+        dragging = true;
+        charging = false;
+        charged = false;
+        window.clearTimeout(holdTimer);
+        window.clearTimeout(chargeTimer);
+        charge.dataset.state = "";
+        setMode("aside");
       }
       wake();
     };
-    const onLeave = () => {
-      el.dataset.seen = "false";
-      seen = false;
+
+    const onOver = (e: PointerEvent) => {
+      const hit = (e.target as Element).closest?.(INTERACTIVE);
+      if (!hit) {
+        aim = null;
+        if (el.dataset.mode === "aim") setMode("");
+        return;
+      }
+      // Point the blade at the middle of what is under the pointer.
+      const box = hit.getBoundingClientRect();
+      const dx = box.left + box.width / 2 - (target.x + GRIP.x);
+      const dy = box.top + box.height / 2 - (target.y + GRIP.y);
+      let to = (Math.atan2(dy, dx) * 180) / Math.PI;
+      while (to - angle > 180) to -= 360;
+      while (angle - to > 180) to += 360;
+      aim = to;
+      setMode("aim");
     };
 
     const onDown = (e: PointerEvent) => {
       if (e.pointerType !== "mouse" || e.button !== 0) return;
+      down = { x: e.clientX, y: e.clientY };
+      dragging = false;
       charged = false;
-      window.clearTimeout(hold);
       if ((e.target as Element).closest?.(INTERACTIVE)) return;
-      hold = window.setTimeout(() => {
-        charged = true;
-        act("charge");
-        speak(buddy.charged, 1600);
+      holdTimer = window.setTimeout(() => {
+        charging = true;
+        charge.dataset.state = "filling";
+        chargeTimer = window.setTimeout(() => {
+          charged = true;
+          charge.dataset.state = "full";
+        }, CHARGE_MS);
       }, HOLD_MS);
     };
 
     const onUp = (e: PointerEvent) => {
       if (e.pointerType !== "mouse" || e.button !== 0) return;
-      window.clearTimeout(hold);
+      window.clearTimeout(holdTimer);
+      window.clearTimeout(chargeTimer);
+      const wasDragging = dragging;
+      const wasCharging = charging;
+      charging = false;
+      dragging = false;
+      down = null;
+      charge.dataset.state = "";
+      if (el.dataset.mode === "aside") setMode("");
       wake();
-      if ((e.target as Element).closest?.(INTERACTIVE)) {
-        act("bow");
-        return;
-      }
+      if (wasDragging || (e.target as Element).closest?.(INTERACTIVE)) return;
       if (charged) {
         charged = false;
-        act("cross");
-        cut(e.clientX, e.clientY, true);
-        speak(buddy.cross, 1600);
+        play("draw");
+        addCut(e.clientX, e.clientY, angle - 12, true, true);
         return;
       }
-      act("slash");
-      cut(e.clientX, e.clientY, false);
-      combo += 1;
-      window.clearTimeout(comboTimer);
-      comboTimer = window.setTimeout(() => (combo = 0), 900);
-      const line = combo === 2 ? buddy.combo[0] : combo === 3 ? buddy.combo[1] : combo === 5 ? buddy.combo[2] : combo === 10 ? buddy.combo[3] : null;
-      if (line) speak(line, 1800);
+      if (wasCharging) return;
+      const now = performance.now();
+      streak = now - lastCut < 700 ? streak + 1 : 1;
+      lastCut = now;
+      play("cut");
+      addCut(e.clientX, e.clientY, angle + 90 + (Math.random() * 16 - 8), false, streak >= 3);
     };
 
     const onDouble = (e: MouseEvent) => {
       if ((e.target as Element).closest?.(INTERACTIVE)) return;
-      act("spin");
-      speak(buddy.spin, 1400);
+      play("spin");
     };
 
-    const onSection = (e: Event) => {
-      const id = (e as CustomEvent<SectionId | "top">).detail;
-      if (id !== "top") speak(kage.bySection[id], 3600);
+    const onScroll = () => {
+      const dy = window.scrollY - lastScroll;
+      lastScroll = window.scrollY;
+      scrollKick = Math.max(-30, Math.min(30, scrollKick - dy * 0.35));
+    };
+
+    const onLeave = () => {
+      el.dataset.seen = "false";
+      seen = false;
     };
 
     window.addEventListener("pointermove", onMove, { passive: true });
-    document.documentElement.addEventListener("pointerleave", onLeave);
+    window.addEventListener("pointerover", onOver, { passive: true });
     window.addEventListener("pointerdown", onDown);
     window.addEventListener("pointerup", onUp);
     window.addEventListener("dblclick", onDouble);
-    window.addEventListener(SECTION_EVENT, onSection);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    document.documentElement.addEventListener("pointerleave", onLeave);
     return () => {
       cancelAnimationFrame(raf);
-      [idle, hold, comboTimer, sayTimer].forEach((t) => window.clearTimeout(t));
+      [idleTimer, holdTimer, chargeTimer, helloTimer].forEach((t) => window.clearTimeout(t));
       window.removeEventListener("pointermove", onMove);
-      document.documentElement.removeEventListener("pointerleave", onLeave);
+      window.removeEventListener("pointerover", onOver);
       window.removeEventListener("pointerdown", onDown);
       window.removeEventListener("pointerup", onUp);
       window.removeEventListener("dblclick", onDouble);
-      window.removeEventListener(SECTION_EVENT, onSection);
+      window.removeEventListener("scroll", onScroll);
+      document.documentElement.removeEventListener("pointerleave", onLeave);
     };
   }, []);
 
   return (
     <>
-      <div className="buddy-marks" aria-hidden="true">
-        {marks.map((m) => (
+      <div className="buddy-cuts" aria-hidden="true">
+        {cuts.map((c) => (
           <svg
-            key={m.id}
-            className={m.big ? "mark big" : "mark"}
-            viewBox="0 0 160 24"
-            style={{ left: m.x, top: m.y, ["--r" as string]: `${m.r}deg` }}
+            key={c.id}
+            className={`cut${c.long ? " long" : ""}${c.red ? " red" : ""}`}
+            viewBox="0 0 100 10"
+            preserveAspectRatio="none"
+            style={{ left: c.x, top: c.y, ["--r" as string]: `${c.r}deg` }}
           >
-            <path d="M2 14 C40 8 100 5 158 6 L156 10 C100 12 40 15 4 19 Z" />
+            <path d="M0 5 C30 3.4 70 3.2 100 5 C70 6.4 30 6.6 0 5 Z" />
           </svg>
         ))}
       </div>
+      <div className="buddy-ring" ref={ring} aria-hidden="true">
+        <svg viewBox="0 0 40 40">
+          <circle cx="20" cy="20" r="17" />
+        </svg>
+      </div>
       <div className="buddy" ref={wrap} data-seen="false" aria-hidden="true">
-        <div className="buddy-sword" ref={sword}>
-          <svg viewBox="0 0 240 24">
-            <path d="M74 10.5 Q160 7 238 9 L234 12.5 Q158 12.6 74 14 Z" fill="var(--sumi-steel-blade)" stroke="#5f6668" strokeWidth=".8" />
-            <path d="M80 12 Q120 10.8 150 11.6 T230 10.6" stroke="#8e979a" strokeWidth=".7" fill="none" />
-            <rect x="68" y="8.5" width="6" height="7" rx="1" fill="var(--sumi-gold)" />
-            <ellipse cx="65" cy="12" rx="3" ry="8" fill="#16120f" stroke="var(--sumi-gold)" strokeWidth=".8" />
-            <rect x="16" y="9" width="46" height="6" rx="2.5" fill="#16120f" stroke="var(--sumi-gold)" strokeWidth=".4" />
-            <path d="M19 9 L23 15 L27 9 L31 15 L35 9 L39 15 L43 9 L47 15 L51 9 L55 15 L59 9" stroke="#b3262b" strokeWidth="1" fill="none" />
-            <rect x="12" y="8.5" width="5" height="7" rx="1.5" fill="var(--sumi-gold)" />
-            <path d="M40 15 C38 22 28 23 24 19" stroke="#b3262b" strokeWidth="1.4" fill="none" strokeLinecap="round" />
+        <div className="buddy-blade" ref={blade}>
+          <svg viewBox="0 0 64 8">
+            <rect x="0" y="2.6" width="13" height="2.8" rx="1.4" />
+            <rect x="13.4" y="0.6" width="1.6" height="6.8" rx="0.8" />
+            <path className="steel" d="M16 3.1 L58 3.6 Q62 4 64 4 Q62 4.2 58 4.5 L16 4.9 Z" />
+            <circle className="tassel" cx="1.6" cy="4" r="1.3" />
           </svg>
         </div>
-        {say && (
-          <div className="buddy-say" key={say}>
+        {hello && (
+          <div className="buddy-hello">
             <b>
               {kage.name}
               <span className="brush">{kage.glyph}</span>
             </b>
-            {say}
+            {buddy.hello}
           </div>
         )}
       </div>

@@ -18,18 +18,49 @@ export function siteUrl(p: Portfolio, path = "/"): string {
   return new URL(path, p.profile.website).href;
 }
 
-export function seoTitle(p: Portfolio): string {
-  return `${p.profile.name} | ${p.profile.title}`;
+/** The country, last part of "City, Country". */
+export function countryOf(p: Portfolio): string | undefined {
+  return p.profile.location.split(",").map((s) => s.trim()).at(-1);
 }
 
-/** One sentence: who, where they work, where they research, and on what. */
+/** Name first, then role and country: what people search for. "Muhtasim Ibteda Shochcho | AI Engineer & NLP Researcher, Bangladesh". */
+export function seoTitle(p: Portfolio): string {
+  const c = countryOf(p);
+  return `${p.profile.name} | ${p.profile.title}${c ? `, ${c}` : ""}`;
+}
+
+/** "AI Engineer & NLP Researcher" -> "AI engineer and NLP researcher": acronyms kept, the rest in sentence case. */
+export function roleInSentence(title: string): string {
+  return title
+    .replace(/\s*&\s*/g, " and ")
+    .split(" ")
+    .map((w) => (/^[A-Z0-9]{2,}$/.test(w) ? w : w.toLowerCase()))
+    .join(" ");
+}
+
+/** The roles in the title, one per occupation: "AI Engineer & NLP Researcher" -> ["AI Engineer", "NLP Researcher"]. */
+export function occupations(p: Portfolio): string[] {
+  return p.profile.title.split(/\s*&\s*/).map((s) => s.trim()).filter(Boolean);
+}
+
+/** Every name this person is published or known under, for search engines to merge. */
+export function alternateNames(p: Portfolio): string[] {
+  const { name, nickname, shortName } = p.profile;
+  const parts = name.split(/\s+/);
+  const withoutLast = parts.slice(0, -1).join(" ");
+  const initials = [...parts.slice(0, -1).map((x) => `${x[0]}.`), parts.at(-1)].join(" ");
+  return [...new Set([nickname, shortName, withoutLast, initials])].filter((n) => n && n !== name);
+}
+
+/** One sentence under about 175 characters: who, what role, where, and where they work and research. */
 export function seoDescription(p: Portfolio): string {
   const job = current(p, "Full-time");
   const lab = current(p, "Research");
-  const topics = p.about.match(/I work on ([^.]+)\./)?.[1];
-  const roles = [job && `a software engineer at ${job.organization}`, lab && `an NLP researcher at ${shortOrg(lab.organization)}`].filter(Boolean);
-  let s = roles.length ? `${p.profile.name} is ${roles.join(" and ")}` : `${p.profile.name}, ${p.profile.title}`;
-  if (topics) s += `, working on ${topics}`;
+  const roles = [job && `building AI and security systems at ${job.organization}`, lab && `researching at ${shortOrg(lab.organization)}`].filter(Boolean);
+  const role = roleInSentence(p.profile.title);
+  const article = /^[aeiou]/i.test(role) ? "an" : "a";
+  let s = `${p.profile.name} is ${article} ${role} in ${p.profile.location}`;
+  if (roles.length) s += `, ${roles.join(" and ")}`;
   return `${s}.`;
 }
 
@@ -66,16 +97,22 @@ export function jsonLd(p: Portfolio) {
     "@type": "Person",
     "@id": personId,
     name: profile.name,
-    alternateName: [profile.nickname, profile.shortName].filter((n) => n !== profile.name),
+    alternateName: alternateNames(p),
     url: home,
+    image: siteUrl(p, "/muhtasim-ibteda-shochcho.jpg"),
     email: `mailto:${profile.email}`,
     jobTitle: profile.title,
+    hasOccupation: occupations(p).map((name) => ({
+      "@type": "Occupation",
+      name,
+      ...(countryOf(p) && { occupationLocation: { "@type": "Country", name: countryOf(p) } }),
+    })),
     description: seoDescription(p),
     ...(job && { worksFor: { "@type": "Organization", name: job.organization } }),
     ...(lab && { affiliation: { "@type": "ResearchOrganization", name: lab.organization } }),
     alumniOf: p.education.map((e) => ({ "@type": "CollegeOrUniversity", name: e.institution })),
     ...(locality && { address: { "@type": "PostalAddress", addressLocality: locality, ...(country && { addressCountry: country }) } }),
-    knowsAbout: p.researchInterests.map((r) => r.title),
+    knowsAbout: [...new Set([...p.researchInterests.map((r) => r.title), ...(p.skills.find((g) => g.title === "AI & Machine Learning")?.items.slice(0, 6) ?? []), "Software Engineering", "Cybersecurity"])],
     sameAs,
   };
 
@@ -87,7 +124,7 @@ export function jsonLd(p: Portfolio) {
         "@id": websiteId,
         url: home,
         name: profile.name,
-        alternateName: profile.nickname,
+        alternateName: [profile.nickname, new URL(home).hostname.replace(/^www\./, "")],
         inLanguage: "en",
         publisher: { "@id": personId },
       },

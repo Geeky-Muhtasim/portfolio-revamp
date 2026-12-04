@@ -9,14 +9,16 @@ const byType = (t: string) => graph.filter((n) => n["@type"] === t);
 
 describe("search metadata from portfolio.md", () => {
   it("leads the title with the name and the role", () => {
-    expect(seoTitle(p)).toBe(`${p.profile.name} | ${p.profile.title}`);
+    expect(seoTitle(p)).toBe(`${p.profile.name} | ${p.profile.title}, Bangladesh`);
+    expect(seoTitle(p).length).toBeLessThanOrEqual(70);
   });
 
-  it("describes the current job and lab, in the site's voice", () => {
+  it("describes the role, place and current job, in the site's voice", () => {
     const d = seoDescription(p);
     expect(d.startsWith(p.profile.name)).toBe(true);
     expect(d).toContain("Bangladesh Finance PLC");
-    expect(d).toContain("CCDS, IUB");
+    expect(d).toContain("AI engineer");
+    expect(d).toContain("Bangladesh");
     expect(d).not.toMatch(new RegExp(String.fromCharCode(0x2014) + "|!"));
     expect(d.endsWith(".")).toBe(true);
   });
@@ -26,7 +28,8 @@ describe("search metadata from portfolio.md", () => {
     expect(byType("ProfilePage")).toHaveLength(1);
     const [person] = byType("Person");
     expect(person!.name).toBe(p.profile.name);
-    expect(person!.alternateName).toEqual([p.profile.nickname, p.profile.shortName]);
+    expect(person!.alternateName).toEqual(expect.arrayContaining([p.profile.nickname, p.profile.shortName, "Muhtasim Ibteda", "M. I. Shochcho"]));
+    expect(person!.image).toMatch(/^https:\/\/.+\.jpg$/);
     expect(byType("ProfilePage")[0]!.mainEntity).toEqual({ "@id": person!["@id"] });
   });
 

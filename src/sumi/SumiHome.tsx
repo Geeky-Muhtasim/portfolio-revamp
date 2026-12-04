@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { contact, hero, path, sections, statLabels, ui } from "@/config/sumi";
+import { contact, cv, hero, path, sections, statLabels, ui } from "@/config/sumi";
 import type { Portfolio } from "@/content/schema";
 import { ContactActions } from "./Contact";
 import { currentRoles, pathViews, pubViews, splitName, workViews } from "./data";
@@ -16,12 +16,12 @@ function SectionTitle({ id, aside }: { id: (typeof sections)[number]["id"]; asid
   const s = heading(id);
   return (
     <div className="section-head" data-reveal>
-      <h2>
+      <div className="section-title">
         <span className="brush" aria-hidden="true">
           {s.kanji}
         </span>
-        {s.heading}
-      </h2>
+        <h2>{s.heading}</h2>
+      </div>
       {aside}
     </div>
   );
@@ -39,6 +39,13 @@ export function SumiHome({ portfolio }: { portfolio: Portfolio }) {
     profile.socials.scholar && { label: "Google Scholar", href: profile.socials.scholar },
     profile.socials.github && { label: "GitHub", href: profile.socials.github },
     profile.socials.linkedin && { label: "LinkedIn", href: profile.socials.linkedin },
+  ].filter((x): x is { label: string; href: string } => Boolean(x));
+  /** Research identities, linked with rel="me" so search engines can tie them to this site. */
+  const identities = [
+    profile.socials.orcid && { label: "ORCID", href: profile.socials.orcid },
+    profile.socials.acl && { label: "ACL Anthology", href: profile.socials.acl },
+    profile.socials.dblp && { label: "DBLP", href: profile.socials.dblp },
+    profile.socials.huggingface && { label: "Hugging Face", href: profile.socials.huggingface },
   ].filter((x): x is { label: string; href: string } => Boolean(x));
   const stats = [
     { value: profile.stats.publications, label: statLabels.publications },
@@ -70,19 +77,23 @@ export function SumiHome({ portfolio }: { portfolio: Portfolio }) {
           <div className="sumi-wrap">
             <div className="hero-top">
               <div className="hero-name">
-                <div className="hero-first">{first}</div>
                 <h1>
-                  {last}
-                  <span className="dot" aria-hidden="true" />
+                  <span className="hero-first">{first} </span>
+                  <span className="hero-last">
+                    {last}
+                    <span className="dot" aria-hidden="true" />
+                  </span>
                 </h1>
                 <svg className="brush-line" viewBox="0 0 900 40" preserveAspectRatio="none" aria-hidden="true">
                   <path className="draw" d="M6 26 C200 10 420 8 640 14 C740 17 820 16 894 10" strokeWidth="7" fill="none" strokeLinecap="round" />
                 </svg>
-                <div className="hero-title">{profile.title}</div>
+                <p className="hero-title">
+                  {profile.title} <span>· {profile.location}</span>
+                </p>
               </div>
               <figure className="enso" role="img" aria-label={hero.ensoLabel} style={{ margin: 0 }}>
                 <div className="enso-photo">
-                  <Image src="/portrait.jpg" alt={profile.name} width={400} height={400} priority />
+                  <Image src="/muhtasim-ibteda-shochcho.jpg" alt={`${profile.name}, ${profile.title} in ${profile.location}`} width={400} height={400} priority />
                 </div>
                 <svg viewBox="0 0 400 400" aria-hidden="true">
                   <defs>
@@ -120,6 +131,9 @@ export function SumiHome({ portfolio }: { portfolio: Portfolio }) {
                 <dd className="status">{hero.openTo}</dd>
               </div>
               <div className="links">
+                <a className="chip chip-ink" href={cv.href} target="_blank" rel="noopener">
+                  {cv.label} ↓
+                </a>
                 {socials.map((s) => (
                   <a key={s.href} className="chip" href={s.href} target="_blank" rel="noopener noreferrer">
                     {s.label} ↗
@@ -243,9 +257,12 @@ export function SumiHome({ portfolio }: { portfolio: Portfolio }) {
             <h2>{heading("contact").heading}</h2>
             <p>{contact.line}</p>
             <ContactActions email={profile.email} />
+            <a className="chip" href={cv.href} target="_blank" rel="noopener">
+              {cv.label} ↓
+            </a>
             <div className="socials">
-              {socials.map((s) => (
-                <a key={s.href} className="chip" href={s.href} target="_blank" rel="noopener noreferrer">
+              {[...socials, ...identities].map((s) => (
+                <a key={s.href} className="chip" href={s.href} target="_blank" rel="me noopener noreferrer">
                   {s.label} ↗
                 </a>
               ))}
