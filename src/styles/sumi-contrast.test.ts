@@ -1,6 +1,8 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { loader } from "@/config/sumi";
+import { loaderGlyphs, loaderText } from "@/sumi/loaderGlyphs";
 
 const css = readFileSync("src/styles/sumi.css", "utf8");
 const [day, night] = css.split(':root[data-theme="night"]') as [string, string];
@@ -57,9 +59,19 @@ describe("brush kanji", () => {
       return statSync(full).isDirectory() ? files(full) : /\.tsx?$/.test(n) ? [full] : [];
     });
   it("every CJK character in the Sumi code is in the font subset", () => {
+    // The loader's name is drawn from generated outlines, not set in the font; it is checked below.
+    const text = (f: string) => readFileSync(f, "utf8").replace(loader.name, "");
     const used = new Set(
-      [...files("src/sumi"), "src/config/sumi.ts", "src/app/not-found.tsx"].flatMap((f) => readFileSync(f, "utf8").match(/[　-ヿ㐀-鿿]/g) ?? []),
+      [...files("src/sumi"), "src/config/sumi.ts", "src/app/not-found.tsx"]
+        .filter((f) => !/loaderGlyphs\.ts$|Loader\.tsx$/.test(f))
+        .flatMap((f) => text(f).match(/[　-ヿ㐀-鿿]/g) ?? []),
     );
     for (const ch of used) expect(subset, `add ${ch} to the Yuji Syuku subset`).toContain(ch);
+  });
+
+  it("the loader has an outline for every character of its name", () => {
+    expect(loaderText, "rerun scripts/loader-glyphs.py").toBe(loader.name);
+    const drawn = new Set(loaderGlyphs.map((g) => g.ch));
+    for (const ch of loader.name) expect(drawn.has(ch), `no outline for ${ch}: rerun scripts/loader-glyphs.py`).toBe(true);
   });
 });

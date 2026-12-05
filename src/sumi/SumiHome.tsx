@@ -6,6 +6,7 @@ import { pathViews, pubViews, splitName, workViews } from "./data";
 import { Effects } from "./Effects";
 import { Header } from "./Header";
 import { InkTrail } from "./InkTrail";
+import { Loader } from "./Loader";
 import { Publications } from "./Publications";
 import { SwordBuddy } from "./SwordBuddy";
 import { Work } from "./Work";
@@ -63,6 +64,7 @@ export function SumiHome({ portfolio }: { portfolio: Portfolio }) {
 
   return (
     <div className="sumi">
+      <Loader latin={profile.name} />
       <svg className="sumi-grain" aria-hidden="true">
         <filter id="washi">
           <feTurbulence type="fractalNoise" baseFrequency="0.85 0.035" numOctaves={2} seed={4} />

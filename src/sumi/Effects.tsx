@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { loader } from "@/config/sumi";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -26,9 +27,45 @@ export function Effects() {
     root.classList.add("m-on");
     const once = (trigger: Element, start = "top 86%") => ({ trigger, start, once: true });
 
+    /* 0. The page loader (Loader.tsx) runs on CSS alone. Here: any input skips it, and the
+       hero starts as the paper lifts instead of playing unseen underneath. */
+    const paper = document.querySelector<HTMLElement>(".loader");
+    const elapsed = performance.now() / 1000;
+    const showing = !!paper && getComputedStyle(paper).display !== "none" && elapsed < loader.exit + 1;
+    let hero: gsap.core.Timeline | undefined;
+    let lifted = false;
+    const lift = () => {
+      if (lifted) return;
+      lifted = true;
+      hero?.play();
+    };
+    const skip = () => {
+      if (!paper || lifted) return;
+      paper.classList.add("is-skipped");
+      lift();
+    };
+    const inputs = ["pointerdown", "keydown", "wheel", "touchmove"] as const;
+    const onEnd = (e: AnimationEvent) => {
+      if (e.target === paper && (e.animationName === "lw-lift" || e.animationName === "lw-skip")) paper!.classList.add("is-done");
+    };
+    const onStart = (e: AnimationEvent) => {
+      if (e.target === paper && e.animationName === "lw-lift") lift();
+    };
+    if (showing) {
+      // Scrolling, a tap or a key skips the intro, so the page never scrolls unseen beneath it.
+      inputs.forEach((t) => window.addEventListener(t, skip, { passive: true, once: true }));
+      paper!.addEventListener("animationstart", onStart);
+      paper!.addEventListener("animationend", onEnd);
+    } else {
+      paper?.classList.add("is-done");
+      lifted = true;
+    }
+    // The loader's own exit may already be running by the time this script arrives.
+    const late = showing ? window.setTimeout(lift, Math.max(0, (loader.exit - elapsed) * 1000)) : 0;
+
     const ctx = gsap.context(() => {
-      /* 1. Hero, on load */
-      const hero = gsap.timeline({ defaults: { ease: "power3.out" }, delay: 0.1 });
+      /* 1. Hero, on load (or once the loader lifts) */
+      hero = gsap.timeline({ defaults: { ease: "power3.out" }, delay: 0.1, paused: !lifted });
       hero
         .from(".hero-first", { y: 16, autoAlpha: 0, duration: 0.8 })
         .from(".hero-chars .ch", { yPercent: 115, duration: 1.05, stagger: 0.05, ease: "expo.out" }, 0.25)
@@ -159,6 +196,10 @@ export function Effects() {
     document.fonts?.ready.then(() => ScrollTrigger.refresh());
 
     return () => {
+      window.clearTimeout(late);
+      inputs.forEach((t) => window.removeEventListener(t, skip));
+      paper?.removeEventListener("animationstart", onStart);
+      paper?.removeEventListener("animationend", onEnd);
       ro.disconnect();
       cancelAnimationFrame(raf);
       ctx.revert();

@@ -481,7 +481,105 @@
   .stat + .stat { border-left: 0; padding-left: 0; }
 }
 
+/* ---------- page loader (src/sumi/Loader.tsx) ----------
+   The name is written in red ink: each stroke's outline is drawn (stroke-dashoffset on a
+   pathLength of 1), the ink floods in behind it, a brush swash and the seal follow, then
+   the paper lifts away. Delays are set inline per stroke; --written and --exit come from
+   Loader.tsx. Only opacity and transform change on the large layers, so the exit stays on
+   the compositor. */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--sumi-bg);
+  box-shadow: 0 18px 50px var(--sumi-shadow);
+  animation: lw-lift 0.95s cubic-bezier(0.76, 0, 0.24, 1) var(--exit) forwards;
+  will-change: transform;
+}
+@keyframes lw-lift { to { transform: translateY(-104%); visibility: hidden; } }
+.loader.is-skipped { animation: lw-skip 0.4s ease forwards; }
+@keyframes lw-skip { to { opacity: 0; visibility: hidden; } }
+.loader.is-done { display: none; }
+.loader-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+.loader-ink {
+  position: relative;
+  width: min(1040px, 86vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: lw-away 0.6s cubic-bezier(0.5, 0, 0.75, 0) var(--exit) forwards;
+}
+@keyframes lw-away { to { opacity: 0; transform: translateY(-28px); } }
+.loader-name { display: block; width: 100%; height: auto; overflow: visible; }
+.loader-name.is-narrow { display: none; }
+
+.lw-stroke {
+  fill: none;
+  stroke: var(--sumi-red);
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 2; /* a gap longer than the path, so no round cap shows before the stroke starts */
+  stroke-dashoffset: 1;
+  animation: lw-draw 0.62s cubic-bezier(0.55, 0.05, 0.35, 1) forwards;
+}
+@keyframes lw-draw { to { stroke-dashoffset: 0; } }
+.lw-fill { fill: var(--sumi-red); opacity: 0; animation: lw-flood 0.55s cubic-bezier(0.25, 0.6, 0.3, 1) forwards; }
+@keyframes lw-flood { to { opacity: 1; } }
+
+.loader-swash { display: block; width: min(560px, 64%); height: 24px; margin-top: clamp(10px, 2vw, 22px); overflow: visible; }
+.loader-swash path {
+  fill: none;
+  stroke: var(--sumi-red);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 1 2; /* a gap longer than the path, so no round cap shows before the stroke starts */
+  stroke-dashoffset: 1;
+  animation: lw-draw 0.75s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--written) - 0.6s) forwards;
+}
+.loader-latin {
+  margin: 14px 0 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(13px, 1.5vw, 17px);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--sumi-muted);
+  opacity: 0;
+  animation: lw-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--written) - 0.35s) forwards;
+}
+@keyframes lw-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.loader-seal {
+  position: absolute;
+  right: 4%;
+  bottom: -8px;
+  width: 40px;
+  height: 40px;
+  font-size: 24px;
+  opacity: 0;
+  animation: lw-stamp 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--written) - 0.1s) forwards;
+}
+@keyframes lw-stamp { from { opacity: 0; transform: scale(1.8) rotate(-18deg); } to { opacity: 1; transform: rotate(-6deg); } }
+.loader-skip { position: absolute; bottom: 28px; left: 0; right: 0; text-align: center; font-size: 12px; letter-spacing: 0.06em; color: var(--sumi-muted); opacity: 0; }
+.js .loader-skip { animation: lw-hint 0.6s ease 0.8s forwards; }
+@keyframes lw-hint { to { opacity: 0.75; } }
+
+@media (max-width: 640px) {
+  .loader-name.is-wide { display: none; }
+  .loader-name.is-narrow { display: block; width: min(74vw, 340px); }
+  .loader-latin { font-size: 12px; letter-spacing: 0.16em; }
+  /* Beside the brush swash, clear of the Latin name. */
+  .loader-seal { right: 0; bottom: auto; top: calc(100% - 78px); width: 32px; height: 32px; font-size: 19px; }
+}
+
+@media print { .loader { display: none; } }
+
 @media (prefers-reduced-motion: reduce) {
+  .loader { display: none; }
   .draw, .enso:hover .enso-ring { animation: none; stroke-dashoffset: 0; }
   .stamp-in { animation: none; opacity: 1; transform: rotate(-6deg); }
   .ticker-track, .kage-btn, .meta .status::before { animation: none; }
